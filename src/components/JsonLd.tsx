@@ -20,6 +20,12 @@ export function LocalBusinessJsonLd() {
       addressRegion: "TP.HCM",
       addressCountry: "VN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SITE.geo.latitude,
+      longitude: SITE.geo.longitude,
+    },
+    hasMap: SITE.mapDirectHref,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

@@ -17,9 +17,12 @@ export const SITE = {
   addressShort: "Block G15, KDC Conic 13B, Nguyễn Văn Linh, Bình Chánh, TP.HCM",
   workingHours: "08:00 – 20:00 (Thứ 2 – Chủ Nhật)",
   mapEmbedSrc:
-    "https://maps.google.com/maps?q=Conic%20Computer%20Chung%20cu%20Conic%2013B%20Nguyen%20Van%20Linh%20Binh%20Chanh%20TP%20HCM&t=&z=16&ie=UTF8&iwloc=&output=embed",
-  mapDirectHref:
-    "https://www.google.com/maps/search/?api=1&query=Conic+Computer+Chung+cu+Conic+13B+Nguyen+Van+Linh+Binh+Chanh+TP+HCM",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d106.642501!3d10.710147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8660e41106dbfcb7%3A0x3bffe5bcaad2bfac!2sConic%20Computer!5e0!3m2!1svi!2svn!4v1733218800000!5m2!1svi!2svn",
+  mapDirectHref: "https://maps.app.goo.gl/DoLiZyyJKfnfZ5YJ9",
+  geo: {
+    latitude: 10.710147,
+    longitude: 106.642501,
+  },
   crmHref: "https://coniccomputer-crm.onrender.com/",
   deviceTestHref: "https://supercomboy.github.io/mqhwtest/",
   logoSvg: "/images/logo/logo.png",
