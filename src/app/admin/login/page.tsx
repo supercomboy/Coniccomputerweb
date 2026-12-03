@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@coniccomputer.com"
+                placeholder="icepham89@gmail.com"
                 className="mt-1.5 w-full rounded-lg border border-border-subtle px-3.5 py-2.5 text-sm text-ink focus:border-brand-red focus:outline-none"
               />
             </div>

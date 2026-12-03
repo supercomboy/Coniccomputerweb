@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
@@ -22,12 +22,18 @@ import {
   Unlink,
 } from "lucide-react";
 
+export interface TiptapEditorActions {
+  insertHtml: (html: string) => void;
+  insertImage: (url: string, alt: string) => void;
+}
+
 interface TiptapEditorProps {
   value: string;
   onChange: (html: string) => void;
+  onReady?: (actions: TiptapEditorActions) => void;
 }
 
-export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
+export function TiptapEditor({ value, onChange, onReady }: TiptapEditorProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -64,6 +70,18 @@ export function TiptapEditor({ value, onChange }: TiptapEditorProps) {
       },
     },
   });
+
+  useEffect(() => {
+    if (!editor || !onReady) return;
+    onReady({
+      insertHtml: (html: string) => {
+        editor.chain().focus().insertContent(html).run();
+      },
+      insertImage: (url: string, alt: string) => {
+        editor.chain().focus().setImage({ src: url, alt }).run();
+      },
+    });
+  }, [editor, onReady]);
 
   if (!editor) {
     return (

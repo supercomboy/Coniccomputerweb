@@ -64,6 +64,8 @@ export async function PUT(request: Request, context: RouteContext) {
       title,
       slug,
       seo_title: String(body.seo_title ?? "").trim() || null,
+      focus_keyword: String(body.focus_keyword ?? "").trim(),
+      gallery_images: Array.isArray(body.gallery_images) ? body.gallery_images : [],
       description: String(body.description ?? "").trim(),
       content,
       category: String(body.category ?? "Tin tức công nghệ").trim() || "Tin tức công nghệ",
@@ -76,12 +78,26 @@ export async function PUT(request: Request, context: RouteContext) {
       published_at: body.published_at ? new Date(body.published_at).toISOString() : new Date().toISOString(),
     };
 
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("posts")
       .update(payload)
       .eq("id", id)
       .select()
       .single();
+
+    if (error && (error.code === "42703" || error.message.includes("column"))) {
+      const { focus_keyword: _fk, gallery_images: _gi, ...legacyPayload } = payload;
+      void _fk;
+      void _gi;
+      const retry = await supabase
+        .from("posts")
+        .update(legacyPayload)
+        .eq("id", id)
+        .select()
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error) {
       const msg =

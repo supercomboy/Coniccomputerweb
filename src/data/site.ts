@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Conic Computer",
   shortName: "Conic",
-  domain: "https://coniccomputer.com",
+  domain: "https://coniccomputer.vn",
   tagline: "Trung Tâm Sửa Chữa Laptop, MacBook & PC Uy Tín Tại Bình Chánh – TP.HCM",
   description:
     "Conic Computer chuyên sửa chữa Laptop, MacBook, PC lấy liền tại KDC Conic 13B, Bình Chánh & tận nơi TP.HCM. Kiểm tra miễn phí 100%, ký tên linh kiện minh bạch, bảo hành 6–36 tháng. Hotline/Zalo: 0973.535.854.",

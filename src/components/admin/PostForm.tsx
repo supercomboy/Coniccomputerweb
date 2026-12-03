@@ -1,25 +1,39 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Check,
+  Copy,
   ExternalLink,
   ImagePlus,
+  Images,
   Loader2,
+  Plus,
   RefreshCw,
   Save,
+  Star,
   Trash2,
 } from "lucide-react";
-import { TiptapEditor } from "./TiptapEditor";
+import { TiptapEditor, TiptapEditorActions } from "./TiptapEditor";
+import { RankMathSeoPanel } from "./RankMathSeoPanel";
 import { slugifyVietnamese } from "@/lib/slugify";
+import { analyzePostSeo, ExistingPostKeywordRef } from "@/lib/seo-scorer";
+
+export interface GalleryItem {
+  url: string;
+  caption?: string;
+}
 
 export interface PostFormInitialData {
   id?: string;
   title: string;
   slug: string;
   seo_title: string;
+  focus_keyword?: string;
+  gallery_images?: GalleryItem[];
   description: string;
   content: string;
   category: string;
@@ -33,6 +47,7 @@ export interface PostFormInitialData {
 interface PostFormProps {
   mode: "create" | "edit";
   initialData?: PostFormInitialData;
+  existingPosts?: ExistingPostKeywordRef[];
 }
 
 const CATEGORIES = [
@@ -42,14 +57,17 @@ const CATEGORIES = [
   "Tư Vấn Nâng Cấp",
 ];
 
-export function PostForm({ mode, initialData }: PostFormProps) {
+export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProps) {
   const router = useRouter();
   const thumbInputRef = useRef<HTMLInputElement>(null);
+  const batchInputRef = useRef<HTMLInputElement>(null);
+  const editorActionsRef = useRef<TiptapEditorActions | null>(null);
 
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [slug, setSlug] = useState(initialData?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
   const [seoTitle, setSeoTitle] = useState(initialData?.seo_title ?? "");
+  const [focusKeyword, setFocusKeyword] = useState(initialData?.focus_keyword ?? "");
   const [description, setDescription] = useState(initialData?.description ?? "");
   const [content, setContent] = useState(initialData?.content ?? "");
   const [category, setCategory] = useState(initialData?.category ?? CATEGORIES[0]);
@@ -57,6 +75,9 @@ export function PostForm({ mode, initialData }: PostFormProps) {
     initialData?.image ?? "/images/services/sua-laptop-ve-sinh-mx4.webp"
   );
   const [imageAlt, setImageAlt] = useState(initialData?.image_alt ?? "");
+  const [gallery, setGallery] = useState<GalleryItem[]>(
+    Array.isArray(initialData?.gallery_images) ? initialData.gallery_images : []
+  );
   const [readingTime, setReadingTime] = useState(initialData?.reading_time ?? "");
   const [status, setStatus] = useState<"draft" | "published">(
     initialData?.status ?? "published"
@@ -70,8 +91,44 @@ export function PostForm({ mode, initialData }: PostFormProps) {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [uploadingThumb, setUploadingThumb] = useState(false);
+  const [uploadingBatch, setUploadingBatch] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+
+  const handleEditorReady = useCallback((actions: TiptapEditorActions) => {
+    editorActionsRef.current = actions;
+  }, []);
+
+  const seoAnalysis = useMemo(
+    () =>
+      analyzePostSeo(
+        {
+          id: initialData?.id,
+          title,
+          slug,
+          description,
+          content,
+          image,
+          galleryImages: gallery,
+          focusKeyword,
+          seoTitle,
+        },
+        existingPosts
+      ),
+    [
+      initialData?.id,
+      title,
+      slug,
+      description,
+      content,
+      image,
+      gallery,
+      focusKeyword,
+      seoTitle,
+      existingPosts,
+    ]
+  );
 
   const handleTitleChange = (val: string) => {
     setTitle(val);
@@ -80,31 +137,77 @@ export function PostForm({ mode, initialData }: PostFormProps) {
     }
   };
 
+  async function uploadSingleFile(file: File): Promise<string | null> {
+    const formData = new FormData();
+    formData.append("file", file);
+    const res = await fetch("/api/admin/upload/", { method: "POST", body: formData });
+    const json = await res.json();
+    if (!res.ok) {
+      setError(json.error ?? `Upload ảnh "${file.name}" thất bại.`);
+      return null;
+    }
+    return json.url ?? null;
+  }
+
   const handleThumbUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingThumb(true);
     setError(null);
-
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/admin/upload/", {
-        method: "POST",
-        body: formData,
-      });
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.error ?? "Upload ảnh đại diện thất bại.");
-      } else if (json.url) {
-        setImage(json.url);
+      const url = await uploadSingleFile(file);
+      if (url) {
+        setImage(url);
         if (!imageAlt && title) setImageAlt(title);
+        setGallery((prev) =>
+          prev.some((g) => g.url === url)
+            ? prev
+            : [...prev, { url, caption: file.name.replace(/\.[^.]+$/, "") }]
+        );
       }
     } catch {
       setError("Không thể kết nối máy chủ để upload ảnh đại diện.");
     } finally {
       setUploadingThumb(false);
       if (thumbInputRef.current) thumbInputRef.current.value = "";
+    }
+  };
+
+  const handleBatchUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    setUploadingBatch(true);
+    setError(null);
+    try {
+      const uploaded: GalleryItem[] = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const url = await uploadSingleFile(f);
+        if (url) {
+          uploaded.push({
+            url,
+            caption: f.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+          });
+        }
+      }
+      if (uploaded.length > 0) {
+        setGallery((prev) => [...prev, ...uploaded]);
+        setSuccess(`Đã tải lên ${uploaded.length} ảnh vào Kho ảnh bài viết.`);
+      }
+    } finally {
+      setUploadingBatch(false);
+      if (batchInputRef.current) batchInputRef.current.value = "";
+    }
+  };
+
+  const handleInsertFaq = (question: string) => {
+    const normalizedQ = question.trim().endsWith("?")
+      ? question.trim()
+      : `${question.trim()}?`;
+    const html = `<h3>${normalizedQ}</h3><p>Nhập câu trả lời chi tiết tại đây...</p>`;
+    if (editorActionsRef.current) {
+      editorActionsRef.current.insertHtml(html);
+      setSuccess(`Đã chèn câu hỏi FAQ "${normalizedQ}" vào nội dung bài viết.`);
     }
   };
 
@@ -128,6 +231,8 @@ export function PostForm({ mode, initialData }: PostFormProps) {
           title,
           slug,
           seo_title: seoTitle,
+          focus_keyword: focusKeyword,
+          gallery_images: gallery,
           description,
           content,
           category,
@@ -165,17 +270,12 @@ export function PostForm({ mode, initialData }: PostFormProps) {
 
   const handleDelete = async () => {
     if (!initialData?.id) return;
-    const confirmed = window.confirm(
-      `Bạn chắc chắn muốn xóa vĩnh viễn bài viết "${title}"?`
-    );
-    if (!confirmed) return;
+    if (!window.confirm(`Bạn chắc chắn muốn xóa vĩnh viễn bài viết "${title}"?`)) return;
 
     setDeleting(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/posts/${initialData.id}/`, {
-        method: "DELETE",
-      });
+      const res = await fetch(`/api/admin/posts/${initialData.id}/`, { method: "DELETE" });
       if (!res.ok) {
         const json = await res.json();
         setError(json.error ?? "Không thể xóa bài viết.");
@@ -202,9 +302,26 @@ export function PostForm({ mode, initialData }: PostFormProps) {
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
-          <h1 className="text-xl font-bold text-ink sm:text-2xl">
-            {mode === "create" ? "Viết bài mới" : "Chỉnh sửa bài viết"}
-          </h1>
+          <div>
+            <h1 className="text-xl font-bold text-ink sm:text-2xl">
+              {mode === "create" ? "Viết bài mới chuẩn SEO" : "Chỉnh sửa bài viết"}
+            </h1>
+            <p className="text-xs text-ink-muted">
+              Điểm SEO hiện tại:{" "}
+              <strong
+                className={
+                  seoAnalysis.score >= 80
+                    ? "text-emerald-700"
+                    : seoAnalysis.score >= 50
+                      ? "text-amber-700"
+                      : "text-brand-red"
+                }
+              >
+                {seoAnalysis.score}/100
+              </strong>{" "}
+              · {seoAnalysis.wordCount} từ
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -267,7 +384,7 @@ export function PostForm({ mode, initialData }: PostFormProps) {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Main Column */}
         <div className="min-w-0 space-y-5 lg:col-span-8">
-          <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4">
+          <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-5">
             <div>
               <label htmlFor="post-title" className="block text-sm font-semibold text-ink">
                 Tiêu đề bài viết <span className="text-brand-red">*</span>
@@ -301,7 +418,7 @@ export function PostForm({ mode, initialData }: PostFormProps) {
                 </button>
               </div>
               <div className="mt-1.5 flex items-center rounded-lg border border-border-subtle bg-surface-muted px-3">
-                <span className="text-xs text-ink-muted">coniccomputer.com/</span>
+                <span className="text-xs text-ink-muted">coniccomputer.vn/</span>
                 <input
                   id="post-slug"
                   type="text"
@@ -318,123 +435,207 @@ export function PostForm({ mode, initialData }: PostFormProps) {
               </div>
             </div>
 
-            <div>
-              <div className="flex items-center justify-between">
-                <label htmlFor="post-desc" className="block text-sm font-semibold text-ink">
-                  Mô tả ngắn (Meta Description SEO)
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label htmlFor="post-status" className="block text-xs font-semibold text-ink">
+                  Trạng thái
                 </label>
-                <span
-                  className={`text-xs tabular-nums ${
-                    description.length > 165 ? "text-brand-red" : "text-ink-muted"
-                  }`}
+                <select
+                  id="post-status"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as "draft" | "published")}
+                  className="mt-1 w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-xs text-ink"
                 >
-                  {description.length}/160 ký tự
-                </span>
+                  <option value="published">Xuất bản ngay</option>
+                  <option value="draft">Bản nháp</option>
+                </select>
               </div>
-              <textarea
-                id="post-desc"
-                rows={3}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Tóm tắt nội dung bài viết trong 140–160 ký tự để hiển thị đẹp trên Google..."
-                className="mt-1.5 w-full rounded-lg border border-border-subtle px-3.5 py-2.5 text-sm text-ink focus:border-brand-red focus:outline-none"
-              />
+              <div>
+                <label htmlFor="post-category" className="block text-xs font-semibold text-ink">
+                  Chuyên mục
+                </label>
+                <select
+                  id="post-category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-xs text-ink"
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="post-date" className="block text-xs font-semibold text-ink">
+                  Ngày đăng
+                </label>
+                <input
+                  id="post-date"
+                  type="date"
+                  value={publishedAt}
+                  onChange={(e) => setPublishedAt(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-border-subtle px-3 py-2 text-xs text-ink tabular-nums"
+                />
+              </div>
             </div>
           </div>
 
+          {/* Tiptap Editor */}
           <div>
             <label className="mb-2 block text-sm font-semibold text-ink">Nội dung bài viết</label>
-            <TiptapEditor value={content} onChange={setContent} />
+            <TiptapEditor value={content} onChange={setContent} onReady={handleEditorReady} />
+          </div>
+
+          {/* Article Media Tray (Multi-Image Gallery) */}
+          <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Images className="h-4 w-4 text-brand-red" aria-hidden="true" />
+                <h2 className="text-sm font-bold text-ink">
+                  Kho ảnh bài viết ({gallery.length} ảnh)
+                </h2>
+              </div>
+              <button
+                type="button"
+                disabled={uploadingBatch}
+                onClick={() => batchInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-navy-light disabled:opacity-50"
+              >
+                {uploadingBatch ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <ImagePlus className="h-3.5 w-3.5" />
+                )}
+                {uploadingBatch ? "Đang tải lên..." : "Tải nhiều ảnh lên kho"}
+              </button>
+              <input
+                ref={batchInputRef}
+                type="file"
+                multiple
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={handleBatchUpload}
+                className="hidden"
+              />
+            </div>
+
+            {gallery.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-border-subtle bg-surface-muted/60 px-4 py-6 text-center text-xs text-ink-muted">
+                Chưa có ảnh trong kho bài viết. Bấm <strong>Tải nhiều ảnh lên kho</strong> để upload
+                ảnh thực tế và chèn nhanh vào bài chỉ với 1 cú nhấp.
+              </p>
+            ) : (
+              <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+                {gallery.map((item) => (
+                  <div
+                    key={item.url}
+                    className="overflow-hidden rounded-xl border border-border-subtle bg-surface-muted/50"
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.caption || "Ảnh trong bài viết"}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <div className="space-y-2 p-2.5">
+                      <p className="truncate text-[11px] font-medium text-ink">
+                        {item.caption || "Ảnh bài viết"}
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            editorActionsRef.current?.insertImage(
+                              item.url,
+                              item.caption || title || "Hình ảnh Conic Computer"
+                            );
+                            setSuccess("Đã chèn ảnh vào vị trí con trỏ trong bài viết.");
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md bg-brand-red px-2 py-1 text-[10px] font-semibold text-white hover:bg-brand-red-dark"
+                        >
+                          <Plus className="h-3 w-3" />
+                          Chèn bài
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setImage(item.url);
+                            if (item.caption) setImageAlt(item.caption);
+                            setSuccess("Đã đặt làm ảnh đại diện bài viết.");
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-surface px-2 py-1 text-[10px] font-semibold text-ink hover:border-brand-navy"
+                        >
+                          <Star className="h-3 w-3 text-amber-500" />
+                          Ảnh bìa
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void navigator.clipboard.writeText(item.url);
+                            setCopiedUrl(item.url);
+                            setTimeout(() => setCopiedUrl(null), 1500);
+                          }}
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-border-subtle bg-surface text-ink-muted hover:text-ink"
+                          title="Copy link ảnh"
+                        >
+                          {copiedUrl === item.url ? (
+                            <Check className="h-3 w-3 text-emerald-600" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGallery((prev) => prev.filter((g) => g.url !== item.url))
+                          }
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-red-200 bg-red-50 text-brand-red hover:bg-red-100"
+                          title="Xóa khỏi kho"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Sidebar Column */}
+        {/* Right Sidebar: Rank Math SEO Panel + Cover Image */}
         <div className="space-y-5 lg:col-span-4">
-          {/* Publish Settings */}
-          <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">
-              Cấu hình xuất bản
-            </h2>
+          <RankMathSeoPanel
+            analysis={seoAnalysis}
+            focusKeyword={focusKeyword}
+            postTitle={title}
+            slug={slug}
+            seoTitle={seoTitle}
+            description={description}
+            onChangeFocusKeyword={setFocusKeyword}
+            onChangeSeoTitle={setSeoTitle}
+            onChangeDescription={setDescription}
+            onInsertFaqQuestion={handleInsertFaq}
+          />
 
-            <div>
-              <label htmlFor="post-status" className="block text-sm font-semibold text-ink">
-                Trạng thái
-              </label>
-              <select
-                id="post-status"
-                value={status}
-                onChange={(e) => setStatus(e.target.value as "draft" | "published")}
-                className="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-ink"
-              >
-                <option value="published">Xuất bản ngay (Hiển thị công khai)</option>
-                <option value="draft">Bản nháp (Chỉ Admin thấy)</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="post-category" className="block text-sm font-semibold text-ink">
-                Chuyên mục
-              </label>
-              <select
-                id="post-category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-ink"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="post-date" className="block text-sm font-semibold text-ink">
-                Ngày đăng
-              </label>
-              <input
-                id="post-date"
-                type="date"
-                value={publishedAt}
-                onChange={(e) => setPublishedAt(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-border-subtle px-3 py-2 text-sm text-ink tabular-nums"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="post-reading" className="block text-sm font-semibold text-ink">
-                Thời gian đọc (tùy chọn)
-              </label>
-              <input
-                id="post-reading"
-                type="text"
-                value={readingTime}
-                onChange={(e) => setReadingTime(e.target.value)}
-                placeholder="Tự động tính nếu để trống (vd: 4 phút đọc)"
-                className="mt-1.5 w-full rounded-lg border border-border-subtle px-3 py-2 text-sm text-ink"
-              />
-            </div>
-          </div>
-
-          {/* Thumbnail */}
-          <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-4">
+          {/* Cover Thumbnail Card */}
+          <div className="space-y-3 rounded-2xl border border-border-subtle bg-surface p-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">
-                Ảnh đại diện
+              <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
+                Ảnh đại diện (Cover)
               </h2>
               <button
                 type="button"
                 disabled={uploadingThumb}
                 onClick={() => thumbInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-surface-muted px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-200/70 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-slate-200/70 disabled:opacity-50"
               >
                 {uploadingThumb ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
                   <ImagePlus className="h-3.5 w-3.5 text-brand-red" />
                 )}
-                {uploadingThumb ? "Đang tải..." : "Tải ảnh lên"}
+                {uploadingThumb ? "Đang tải..." : "Tải ảnh bìa"}
               </button>
               <input
                 ref={thumbInputRef}
@@ -456,7 +657,7 @@ export function PostForm({ mode, initialData }: PostFormProps) {
             )}
 
             <div>
-              <label htmlFor="post-image" className="block text-xs font-semibold text-ink">
+              <label htmlFor="post-image" className="block text-[11px] font-semibold text-ink">
                 URL ảnh đại diện
               </label>
               <input
@@ -464,12 +665,12 @@ export function PostForm({ mode, initialData }: PostFormProps) {
                 type="text"
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-border-subtle px-3 py-2 text-xs text-ink"
+                className="mt-1 w-full rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs text-ink"
               />
             </div>
 
             <div>
-              <label htmlFor="post-image-alt" className="block text-xs font-semibold text-ink">
+              <label htmlFor="post-image-alt" className="block text-[11px] font-semibold text-ink">
                 Mô tả ảnh (Alt SEO)
               </label>
               <input
@@ -477,28 +678,22 @@ export function PostForm({ mode, initialData }: PostFormProps) {
                 type="text"
                 value={imageAlt}
                 onChange={(e) => setImageAlt(e.target.value)}
-                placeholder="Mặc định lấy theo tiêu đề bài viết"
-                className="mt-1 w-full rounded-lg border border-border-subtle px-3 py-2 text-xs text-ink"
+                placeholder="Mặc định lấy theo tiêu đề"
+                className="mt-1 w-full rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs text-ink"
               />
             </div>
-          </div>
 
-          {/* Advanced SEO */}
-          <div className="rounded-2xl border border-border-subtle bg-surface p-5 space-y-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">
-              Tối ưu SEO (Tùy chọn)
-            </h2>
             <div>
-              <label htmlFor="post-seo-title" className="block text-xs font-semibold text-ink">
-                SEO Title riêng
+              <label htmlFor="post-reading" className="block text-[11px] font-semibold text-ink">
+                Thời gian đọc (tùy chọn)
               </label>
               <input
-                id="post-seo-title"
+                id="post-reading"
                 type="text"
-                value={seoTitle}
-                onChange={(e) => setSeoTitle(e.target.value)}
-                placeholder="Để trống sẽ dùng Tiêu đề bài viết"
-                className="mt-1 w-full rounded-lg border border-border-subtle px-3 py-2 text-xs text-ink"
+                value={readingTime}
+                onChange={(e) => setReadingTime(e.target.value)}
+                placeholder="Tự động tính nếu để trống"
+                className="mt-1 w-full rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs text-ink"
               />
             </div>
           </div>

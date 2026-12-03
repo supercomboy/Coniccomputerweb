@@ -13,6 +13,7 @@ export interface AdminPostRow {
   status: "draft" | "published";
   published_at: string;
   updated_at: string;
+  seoScore?: number;
 }
 
 export function AdminPostsTable({ initialPosts }: { initialPosts: AdminPostRow[] }) {
@@ -108,6 +109,7 @@ export function AdminPostsTable({ initialPosts }: { initialPosts: AdminPostRow[]
                 <tr className="border-b border-border-subtle bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   <th className="px-5 py-3.5">Tiêu đề &amp; Đường dẫn</th>
                   <th className="px-4 py-3.5">Chuyên mục</th>
+                  <th className="px-4 py-3.5">Điểm SEO</th>
                   <th className="px-4 py-3.5">Trạng thái</th>
                   <th className="px-4 py-3.5">Ngày đăng</th>
                   <th className="px-5 py-3.5 text-right">Thao tác</th>
@@ -126,6 +128,21 @@ export function AdminPostsTable({ initialPosts }: { initialPosts: AdminPostRow[]
                       <div className="mt-0.5 text-xs text-ink-muted">/{post.slug}/</div>
                     </td>
                     <td className="px-4 py-3.5 text-xs text-ink-muted">{post.category}</td>
+                    <td className="px-4 py-3.5">
+                      {typeof post.seoScore === "number" && (
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
+                            post.seoScore >= 80
+                              ? "bg-emerald-50 text-emerald-700"
+                              : post.seoScore >= 50
+                                ? "bg-amber-50 text-amber-700"
+                                : "bg-red-50 text-brand-red"
+                          }`}
+                        >
+                          {post.seoScore}/100
+                        </span>
+                      )}
+                    </td>
                     <td className="px-4 py-3.5">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${

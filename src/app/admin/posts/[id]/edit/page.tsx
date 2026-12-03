@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { PostForm } from "@/components/admin/PostForm";
+import { GalleryItem, PostForm } from "@/components/admin/PostForm";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +19,16 @@ export default async function AdminEditPostPage({ params }: EditPostPageProps) {
   } = await supabase.auth.getUser();
   if (!user) redirect("/admin/login/");
 
-  const { data: post } = await supabase.from("posts").select("*").eq("id", id).maybeSingle();
+  const [{ data: post }, { data: allPosts }] = await Promise.all([
+    supabase.from("posts").select("*").eq("id", id).maybeSingle(),
+    supabase.from("posts").select("id, title, slug, focus_keyword"),
+  ]);
+
   if (!post) notFound();
+
+  const galleryImages: GalleryItem[] = Array.isArray(post.gallery_images)
+    ? (post.gallery_images as GalleryItem[])
+    : [];
 
   return (
     <>
@@ -28,11 +36,14 @@ export default async function AdminEditPostPage({ params }: EditPostPageProps) {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <PostForm
           mode="edit"
+          existingPosts={allPosts ?? []}
           initialData={{
             id: post.id,
             title: post.title ?? "",
             slug: post.slug ?? "",
             seo_title: post.seo_title ?? "",
+            focus_keyword: post.focus_keyword ?? "",
+            gallery_images: galleryImages,
             description: post.description ?? "",
             content: post.content ?? "",
             category: post.category ?? "Tin tức công nghệ",
