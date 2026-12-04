@@ -71,9 +71,7 @@ export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProp
   const [description, setDescription] = useState(initialData?.description ?? "");
   const [content, setContent] = useState(initialData?.content ?? "");
   const [category, setCategory] = useState(initialData?.category ?? CATEGORIES[0]);
-  const [image, setImage] = useState(
-    initialData?.image ?? "/images/services/sua-laptop-ve-sinh-mx4.webp"
-  );
+  const [image, setImage] = useState(initialData?.image ?? "");
   const [imageAlt, setImageAlt] = useState(initialData?.image_alt ?? "");
   const [gallery, setGallery] = useState<GalleryItem[]>(
     Array.isArray(initialData?.gallery_images) ? initialData.gallery_images : []
@@ -215,6 +213,26 @@ export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProp
     e.preventDefault();
     setError(null);
     setSuccess(null);
+
+    if (status === "published") {
+      const warnings: string[] = [];
+      if (!focusKeyword.trim()) {
+        warnings.push("• Chưa nhập Từ khóa chính (Focus Keyword).");
+      }
+      if (seoAnalysis.score < 50) {
+        warnings.push(`• Điểm SEO hiện tại mới đạt ${seoAnalysis.score}/100 (khuyến nghị ≥ 50).`);
+      }
+      if (!image.trim()) {
+        warnings.push("• Chưa chọn ảnh đại diện riêng cho bài viết.");
+      }
+      if (warnings.length > 0) {
+        const confirmed = window.confirm(
+          `Bài viết còn một số mục SEO chưa tối ưu:\n\n${warnings.join("\n")}\n\nBạn vẫn muốn xuất bản ngay bây giờ chứ?`
+        );
+        if (!confirmed) return;
+      }
+    }
+
     setSaving(true);
 
     try {
@@ -646,7 +664,7 @@ export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProp
               />
             </div>
 
-            {image && (
+            {image ? (
               <div className="overflow-hidden rounded-xl border border-border-subtle bg-surface-muted">
                 <img
                   src={image}
@@ -654,6 +672,16 @@ export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProp
                   className="aspect-[16/9] w-full object-cover"
                 />
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => thumbInputRef.current?.click()}
+                className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border-subtle bg-surface-muted/70 px-4 text-center text-xs text-ink-muted transition-colors hover:border-brand-red hover:text-brand-red"
+              >
+                <ImagePlus className="h-5 w-5" aria-hidden="true" />
+                <span className="font-semibold">Tải ảnh đại diện đúng chủ đề bài viết</span>
+                <span className="text-[11px]">Khuyến nghị tỷ lệ 16:9 (VD: 1200×675px)</span>
+              </button>
             )}
 
             <div>

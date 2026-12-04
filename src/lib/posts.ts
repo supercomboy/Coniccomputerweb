@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
+import { estimateReadingTime } from "@/lib/slugify";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -12,6 +13,7 @@ export interface PostMeta {
   seoTitle?: string;
   description: string;
   date: string;
+  updatedAt?: string;
   author: string;
   category: string;
   image: string;
@@ -31,7 +33,7 @@ interface SupabasePostRow {
   title: string;
   seo_title: string | null;
   description: string;
-  content: string;
+  content?: string;
   category: string;
   author: string;
   image: string;
@@ -39,21 +41,27 @@ interface SupabasePostRow {
   reading_time: string;
   status: "draft" | "published";
   published_at: string;
+  updated_at?: string | null;
 }
 
 function mapRowToMeta(row: SupabasePostRow): PostMeta {
+  const publishedDate = row.published_at ? row.published_at.slice(0, 10) : "2026-01-01";
+  const updatedDate = row.updated_at ? row.updated_at.slice(0, 10) : publishedDate;
+  const computedReading = row.content ? estimateReadingTime(row.content) : null;
+
   return {
     id: row.id,
     slug: row.slug,
     title: row.title,
     seoTitle: row.seo_title ?? undefined,
     description: row.description,
-    date: row.published_at ? row.published_at.slice(0, 10) : "2026-01-01",
+    date: publishedDate,
+    updatedAt: updatedDate,
     author: row.author || "Conic Computer",
     category: row.category || "Tin tức công nghệ",
     image: row.image || "/images/services/sua-laptop-ve-sinh-mx4.webp",
     imageAlt: row.image_alt || row.title,
-    readingTime: row.reading_time || "4 phút đọc",
+    readingTime: computedReading || row.reading_time || "2 phút đọc",
     status: row.status,
   };
 }
@@ -66,17 +74,18 @@ function getLocalMdxPosts(): PostMeta[] {
     .map((file) => {
       const slug = file.replace(/\.mdx?$/, "");
       const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
-      const { data } = matter(raw);
+      const { data, content } = matter(raw);
       return {
         slug,
         title: String(data.title ?? slug),
         description: String(data.description ?? ""),
         date: String(data.date ?? "2026-01-01"),
+        updatedAt: String(data.updatedAt ?? data.date ?? "2026-01-01"),
         author: String(data.author ?? "Conic Computer"),
         category: String(data.category ?? "Tin tức công nghệ"),
         image: String(data.image ?? "/images/services/sua-laptop-ve-sinh-mx4.webp"),
         imageAlt: String(data.imageAlt ?? data.title ?? "Conic Computer"),
-        readingTime: String(data.readingTime ?? "4 phút đọc"),
+        readingTime: estimateReadingTime(content),
         status: "published" as const,
       };
     })
@@ -97,11 +106,12 @@ function getLocalMdxPostBySlug(slug: string): PostItem | null {
     title: String(data.title ?? slug),
     description: String(data.description ?? ""),
     date: String(data.date ?? "2026-01-01"),
+    updatedAt: String(data.updatedAt ?? data.date ?? "2026-01-01"),
     author: String(data.author ?? "Conic Computer"),
     category: String(data.category ?? "Tin tức công nghệ"),
     image: String(data.image ?? "/images/services/sua-laptop-ve-sinh-mx4.webp"),
     imageAlt: String(data.imageAlt ?? data.title ?? "Conic Computer"),
-    readingTime: String(data.readingTime ?? "4 phút đọc"),
+    readingTime: estimateReadingTime(content),
     status: "published",
     content,
     format: "mdx",
@@ -115,7 +125,7 @@ export async function getAllPosts(): Promise<PostMeta[]> {
       const { data, error } = await supabase
         .from("posts")
         .select(
-          "id, slug, title, seo_title, description, category, author, image, image_alt, reading_time, status, published_at"
+          "id, slug, title, seo_title, description, content, category, author, image, image_alt, reading_time, status, published_at, updated_at"
         )
         .eq("status", "published")
         .order("published_at", { ascending: false });
@@ -129,6 +139,18 @@ export async function getAllPosts(): Promise<PostMeta[]> {
   }
 
   return getLocalMdxPosts();
+}
+
+export async function getRelatedPosts(
+  currentSlug: string,
+  category: string,
+  limit = 3
+): Promise<PostMeta[]> {
+  const all = await getAllPosts();
+  const others = all.filter((p) => p.slug !== currentSlug);
+  const sameCategory = others.filter((p) => p.category === category);
+  const fallback = others.filter((p) => p.category !== category);
+  return [...sameCategory, ...fallback].slice(0, limit);
 }
 
 export async function getPostBySlug(slug: string): Promise<PostItem | null> {
@@ -146,7 +168,7 @@ export async function getPostBySlug(slug: string): Promise<PostItem | null> {
         const row = data as SupabasePostRow;
         return {
           ...mapRowToMeta(row),
-          content: row.content,
+          content: row.content ?? "",
           format: "html",
         };
       }

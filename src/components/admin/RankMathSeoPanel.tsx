@@ -217,12 +217,23 @@ export function RankMathSeoPanel({
   );
 
   async function handleFetchKeywords(seedOverride?: string) {
-    const seed = (seedOverride ?? focusKeyword ?? "").trim() || postTitle.trim();
+    const seed = (seedOverride ?? focusKeyword ?? "").trim();
     setKwOpen(true);
     setKwError(null);
 
     if (seed.length < 2) {
-      setKwError("Nhập từ khóa chính hoặc tiêu đề (≥ 2 ký tự), hoặc chọn 1 gợi ý nhanh bên dưới.");
+      setKwData(null);
+      setKwError(
+        "Vui lòng nhập cụm từ khóa ngắn (2–5 từ) vào ô Từ khóa chính, hoặc chọn 1 gợi ý nhanh bên dưới."
+      );
+      return;
+    }
+
+    if (!seedOverride && seed.split(/\s+/).length > 8) {
+      setKwData(null);
+      setKwError(
+        "Từ khóa quá dài để tra cứu Google Suggest. Hãy rút gọn còn 2–5 từ cốt lõi (VD: thay bàn phím dell)."
+      );
       return;
     }
 
@@ -233,15 +244,29 @@ export function RankMathSeoPanel({
       });
       const json = await res.json();
       if (!res.ok) {
+        setKwData(null);
         setKwError(json?.error || "Không lấy được gợi ý từ khóa.");
       } else {
         setKwData(json as KeywordSuggestionData);
       }
     } catch {
+      setKwData(null);
       setKwError("Lỗi kết nối khi tra cứu Google Suggest.");
     } finally {
       setKwLoading(false);
     }
+  }
+
+  function handleQuickSeedClick(seed: string) {
+    const current = focusKeyword.trim();
+    if (!current || current.toLowerCase() === seed.toLowerCase()) {
+      onChangeFocusKeyword(seed);
+    } else if (
+      window.confirm(`Thay đổi Từ khóa chính từ "${current}" sang "${seed}" và tra cứu gợi ý?`)
+    ) {
+      onChangeFocusKeyword(seed);
+    }
+    void handleFetchKeywords(seed);
   }
 
   return (
@@ -362,7 +387,7 @@ export function RankMathSeoPanel({
             <button
               key={seed}
               type="button"
-              onClick={() => void handleFetchKeywords(seed)}
+              onClick={() => handleQuickSeedClick(seed)}
               className="rounded-full border border-border-subtle bg-surface-muted px-2 py-0.5 text-[10px] font-medium text-ink-muted hover:border-brand-red hover:text-brand-red"
             >
               {seed}
@@ -374,7 +399,14 @@ export function RankMathSeoPanel({
         {kwOpen && (
           <div className="space-y-2.5 border-t border-border-subtle pt-2.5">
             {kwError && <p className="text-[11px] text-brand-red">{kwError}</p>}
-            {kwData && (
+            {kwData && kwData.totalCount === 0 && !kwLoading && (
+              <p className="rounded-lg border border-border-subtle bg-surface-muted px-2.5 py-2 text-[11px] text-ink-muted">
+                Không tìm thấy gợi ý Google cho <strong>&ldquo;{kwData.query}&rdquo;</strong>. Hãy
+                thử rút gọn còn 2–4 từ khóa chính (VD: <em>sửa laptop bình chánh</em> hoặc{" "}
+                <em>thay bàn phím dell</em>).
+              </p>
+            )}
+            {kwData && kwData.totalCount > 0 && (
               <div className="space-y-2.5 text-[11px]">
                 {kwData.local.length > 0 && (
                   <div>

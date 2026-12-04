@@ -64,16 +64,42 @@ export function normalizeForMatch(input: string): string {
     .trim();
 }
 
-function stripHtmlAndMarkdown(raw: string): string {
-  return raw
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, " $1 ")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, " $1 ")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/[*_`>|~&nbsp;]/g, " ")
+export function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;|&#x27;/gi, "'")
+    .replace(/&ndash;/gi, "-")
+    .replace(/&mdash;/gi, " ")
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, hex) => String.fromCharCode(parseInt(hex, 16)));
+}
+
+export function buildSmartSeoTitle(title: string, seoTitle?: string | null): string {
+  const custom = (seoTitle || "").trim();
+  if (custom) return custom;
+  const cleanTitle = title.trim();
+  if (!cleanTitle) return "";
+  const suffix = " | Conic Computer";
+  if (cleanTitle.toLowerCase().includes("conic computer")) return cleanTitle;
+  return cleanTitle.length + suffix.length <= 65 ? `${cleanTitle}${suffix}` : cleanTitle;
+}
+
+export function stripHtmlAndMarkdown(raw: string): string {
+  return decodeHtmlEntities(
+    raw
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, " $1 ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, " $1 ")
+      .replace(/^#{1,6}\s+/gm, "")
+  )
+    .replace(/[*_`>|~]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -264,12 +290,14 @@ export function analyzePostSeo(
     id: "word-count",
     label: "Độ dài nội dung bài viết",
     status: wordCount >= 600 ? "pass" : wordCount >= 300 ? "warn" : "fail",
-    points: wordCount >= 600 ? 12 : wordCount >= 300 ? 6 : 2,
+    points: wordCount >= 600 ? 12 : wordCount >= 300 ? 6 : wordCount > 0 ? 2 : 0,
     maxPoints: 12,
     message:
       wordCount >= 600
         ? `Rất tốt (${wordCount} từ) — đủ chiều sâu để cạnh tranh thứ hạng.`
-        : `Hiện có ${wordCount} từ. Khuyến nghị viết tối thiểu 600 từ cho bài chuẩn SEO.`,
+        : wordCount === 0
+          ? "Chưa có nội dung bài viết. Khuyến nghị viết tối thiểu 600 từ cho bài chuẩn SEO."
+          : `Hiện có ${wordCount} từ. Khuyến nghị viết tối thiểu 600 từ cho bài chuẩn SEO.`,
   });
 
   // 2. Additional SEO (30 điểm)

@@ -152,43 +152,98 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
 
           {/* Remaining Posts Grid */}
           {rest.length > 0 && (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {rest.map((post) => (
-                <article
-                  key={post.slug}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
-                >
-                  <Link href={`/${post.slug}/`} className="flex flex-1 flex-col">
-                    <img
-                      src={post.image}
-                      alt={post.imageAlt}
-                      width={1024}
-                      height={768}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-2 text-xs text-ink-muted">
-                        <span className="font-semibold text-brand-red">{post.category}</span>
-                        <span aria-hidden="true">•</span>
-                        <time dateTime={post.date}>{post.date}</time>
+            <div
+              className={
+                rest.length === 1
+                  ? "grid gap-6"
+                  : rest.length === 2
+                    ? "grid gap-6 md:grid-cols-2"
+                    : "grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              }
+            >
+              {rest.map((post) =>
+                rest.length === 1 ? (
+                  <article
+                    key={post.slug}
+                    className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                  >
+                    <Link href={`/${post.slug}/`} className="grid lg:grid-cols-2">
+                      <div className="overflow-hidden bg-surface-muted">
+                        <img
+                          src={post.image}
+                          alt={post.imageAlt}
+                          width={1024}
+                          height={768}
+                          className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:h-full"
+                        />
                       </div>
-                      <h3 className="mt-2.5 text-lg font-bold text-ink group-hover:text-brand-red">
-                        {post.title}
-                      </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-                        {post.description}
-                      </p>
-                      <div className="mt-5 flex items-center justify-between text-xs text-ink-muted">
-                        <span>{post.readingTime}</span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-brand-navy group-hover:text-brand-red">
-                          Đọc thêm
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </span>
+                      <div className="flex flex-col justify-between p-6 sm:p-8">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                            <span className="font-semibold text-brand-red">{post.category}</span>
+                            <span aria-hidden="true">•</span>
+                            <time dateTime={post.date}>{post.date}</time>
+                          </div>
+                          <h2 className="mt-2.5 text-xl font-bold text-ink transition-colors group-hover:text-brand-red">
+                            {post.title}
+                          </h2>
+                          <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                            {post.description}
+                          </p>
+                        </div>
+                        <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 text-xs text-ink-muted">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            {post.author} · {post.readingTime}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-semibold text-brand-navy group-hover:text-brand-red">
+                            Đọc thêm
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                </article>
-              ))}
+                    </Link>
+                  </article>
+                ) : (
+                  <article
+                    key={post.slug}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                  >
+                    <Link href={`/${post.slug}/`} className="flex flex-1 flex-col">
+                      <img
+                        src={post.image}
+                        alt={post.imageAlt}
+                        width={1024}
+                        height={768}
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                      <div className="flex flex-1 flex-col p-6">
+                        <div className="flex items-center gap-2 text-xs text-ink-muted">
+                          <span className="font-semibold text-brand-red">{post.category}</span>
+                          <span aria-hidden="true">•</span>
+                          <time dateTime={post.date}>{post.date}</time>
+                        </div>
+                        <h2 className="mt-2.5 text-lg font-bold text-ink group-hover:text-brand-red">
+                          {post.title}
+                        </h2>
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                          {post.description}
+                        </p>
+                        <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-4 text-xs text-ink-muted">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            {post.author} · {post.readingTime}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-semibold text-brand-navy group-hover:text-brand-red">
+                            Đọc thêm
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </article>
+                )
+              )}
             </div>
           )}
         </div>

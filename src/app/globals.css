@@ -84,6 +84,7 @@
 .tiptap-editor h2 {
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
+  scroll-margin-top: 5.5rem;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -94,6 +95,7 @@
 .tiptap-editor h3 {
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
+  scroll-margin-top: 5.5rem;
   font-size: 1.125rem;
   font-weight: 700;
   color: #0f172a;
@@ -158,6 +160,23 @@
   border: 1px solid #e2e8f0;
   max-width: 100%;
   height: auto;
+}
+
+.article-content figure {
+  margin: 1.75rem 0;
+}
+
+.article-content figure img {
+  margin: 0;
+  width: 100%;
+}
+
+.article-content figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #64748b;
 }
 
 .tiptap-editor p.is-editor-empty:first-child::before {
