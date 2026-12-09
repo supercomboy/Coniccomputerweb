@@ -14,29 +14,29 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: "Sửa Laptop, MacBook, PC Uy Tín Lấy Liền TP.HCM | Conic Computer",
+    default: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
     template: "%s",
   },
   description: SITE.description,
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    url: SITE.domain,
+    url: `${SITE.domain}/`,
     siteName: SITE.name,
-    title: "Sửa Laptop, MacBook, PC Uy Tín Lấy Liền TP.HCM | Conic Computer",
+    title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
     description: SITE.description,
     images: [
       {
         url: "/images/services/sua-laptop-ve-sinh-mx4.webp",
         width: 1024,
         height: 768,
-        alt: "Conic Computer - Trung tâm sửa chữa Laptop, MacBook và PC tại TP.HCM",
+        alt: "Conic Computer - Trung tâm sửa chữa Laptop, MacBook và PC tại Bình Chánh, TP.HCM",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sửa Laptop, MacBook, PC Uy Tín Lấy Liền TP.HCM | Conic Computer",
+    title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
     description: SITE.description,
   },
   icons: {

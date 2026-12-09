@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -47,10 +48,16 @@ function ServiceIcon({ icon }: { icon: string }) {
 
 export const revalidate = 60;
 
+export const metadata: Metadata = {
+  title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
+  description: SITE.description,
+  alternates: { canonical: "/" },
+};
+
 export default async function HomePage() {
   const primaryServices = SERVICES.filter((s) => PRIMARY_SLUGS.includes(s.slug));
   const supportServices = SERVICES.filter((s) => SUPPORT_SLUGS.includes(s.slug));
-  const latestPosts = (await getAllPosts()).slice(0, 2);
+  const latestPosts = (await getAllPosts()).slice(0, 4);
   const pricingCategories = await getHomePricingCategories();
 
   return (

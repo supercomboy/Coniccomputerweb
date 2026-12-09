@@ -15,11 +15,20 @@ export function LocalBusinessJsonLd() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Block G15, Chung cư Conic, KDC Conic 13B, Nguyễn Văn Linh, Xã Phong Phú",
-      addressLocality: "Huyện Bình Chánh",
+      streetAddress:
+        "Block G15, Chung cư Conic, KDC Conic 13B, Nguyễn Văn Linh, Xã Bình Hưng (Phong Phú, Bình Chánh cũ)",
+      addressLocality: "Xã Bình Hưng, TP.HCM",
       addressRegion: "TP.HCM",
       addressCountry: "VN",
     },
+    areaServed: [
+      "KDC Conic 13B",
+      "Xã Bình Hưng",
+      "Phong Phú",
+      "Bình Chánh",
+      "Nam Sài Gòn",
+      "TP.HCM",
+    ],
     geo: {
       "@type": "GeoCoordinates",
       latitude: SITE.geo.latitude,

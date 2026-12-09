@@ -187,7 +187,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/lien-he/"
+                  href="/chinh-sach-bao-hanh/"
                   className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
                 >
                   Hướng dẫn bảo hành &amp; đổi trả

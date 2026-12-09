@@ -2,9 +2,9 @@ export const SITE = {
   name: "Conic Computer",
   shortName: "Conic",
   domain: "https://coniccomputer.vn",
-  tagline: "Trung Tâm Sửa Chữa Laptop, MacBook & PC Uy Tín Tại Bình Chánh – TP.HCM",
+  tagline: "Trung Tâm Sửa Chữa Laptop, MacBook & PC Uy Tín Tại Bình Chánh – Bình Hưng, TP.HCM",
   description:
-    "Conic Computer chuyên sửa chữa Laptop, MacBook, PC lấy liền tại KDC Conic 13B, Bình Chánh & tận nơi TP.HCM. Kiểm tra miễn phí 100%, ký tên linh kiện minh bạch, bảo hành 6–36 tháng. Hotline/Zalo: 0973.535.854.",
+    "Conic Computer chuyên sửa chữa Laptop, MacBook, PC lấy liền tại KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh cũ), TP.HCM. Kiểm tra miễn phí 100%, ký tên linh kiện minh bạch, bảo hành 1–36 tháng theo hạng mục. Hotline/Zalo: 0973.535.854.",
   phoneDisplay: "0973.535.854",
   phoneHref: "tel:+84973535854",
   phoneRaw: "+84973535854",
@@ -13,8 +13,9 @@ export const SITE = {
   facebookHref: "https://www.facebook.com/profile.php?id=61588484714179",
   email: "icepham89@gmail.com",
   emailHref: "mailto:icepham89@gmail.com",
-  address: "Block G15, Chung cư Conic, KDC Conic 13B, Nguyễn Văn Linh, Xã Phong Phú, Huyện Bình Chánh, TP.HCM",
-  addressShort: "Block G15, KDC Conic 13B, Nguyễn Văn Linh, Bình Chánh, TP.HCM",
+  address:
+    "Block G15, Chung cư Conic, KDC Conic 13B, Nguyễn Văn Linh, Xã Bình Hưng, TP.HCM (Phong Phú, Bình Chánh cũ)",
+  addressShort: "Block G15, KDC Conic 13B, Xã Bình Hưng (Bình Chánh cũ), TP.HCM",
   workingHours: "08:00 – 20:00 (Thứ 2 – Chủ Nhật)",
   mapEmbedSrc:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d106.642501!3d10.710147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8660e41106dbfcb7%3A0x3bffe5bcaad2bfac!2sConic%20Computer!5e0!3m2!1svi!2svn!4v1733218800000!5m2!1svi!2svn",

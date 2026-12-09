@@ -4,11 +4,27 @@ import { Award, CheckCircle2, ChevronRight, MessageCircle, Phone, ShieldCheck } 
 import { SITE } from "@/data/site";
 import { VI_COPY } from "@/i18n/vi";
 
+const ABOUT_TITLE = "Về Chúng Tôi | Conic Computer – Sửa Laptop & MacBook Bình Chánh";
+const ABOUT_DESC =
+  "Conic Computer – Hơn 15 năm kinh nghiệm sửa chữa laptop, MacBook và PC tại KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh cũ), TP.HCM. Kiểm tra miễn phí, ký tên linh kiện minh bạch.";
+
 export const metadata: Metadata = {
-  title: "Về Chúng Tôi | Conic Computer - Trung Tâm Sửa Chữa Laptop & MacBook TP.HCM",
-  description:
-    "Conic Computer - Hơn 15 năm kinh nghiệm sửa chữa laptop, MacBook và máy tính tại Bình Chánh & TP.HCM. Cam kết linh kiện chuẩn, kiểm tra miễn phí, ký tên linh kiện minh bạch, bảo hành lâu dài.",
+  title: ABOUT_TITLE,
+  description: ABOUT_DESC,
   alternates: { canonical: "/ve-chung-toi/" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: `${SITE.domain}/ve-chung-toi/`,
+    siteName: SITE.name,
+    title: ABOUT_TITLE,
+    description: ABOUT_DESC,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESC,
+  },
 };
 
 export default function VeChungToiPage() {

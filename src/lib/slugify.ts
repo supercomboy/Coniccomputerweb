@@ -10,6 +10,7 @@ const RESERVED_SLUGS = new Set([
   "ve-chung-toi",
   "lien-he",
   "tuyen-dung",
+  "chinh-sach-bao-hanh",
   "chinh-sach-bao-mat",
   "tai-nguyen",
   "device-test",

@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.domain}/tai-nguyen/`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE.domain}/device-test/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.domain}/tuyen-dung/`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE.domain}/chinh-sach-bao-hanh/`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.domain}/chinh-sach-bao-mat/`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
   ];
 

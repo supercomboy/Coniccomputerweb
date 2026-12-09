@@ -21,8 +21,8 @@ export const VI_COPY = {
       desc: "Quan sát trực tiếp, tuyệt đối không tráo đồ",
     },
     {
-      title: "Bảo hành 6 – 36 tháng",
-      desc: "Đổi mới 1-1 nhanh chóng, xuất hóa đơn VAT",
+      title: "Bảo hành 1 – 36 tháng",
+      desc: "Đổi mới 1-1 suốt hạn bảo hành, có hỗ trợ nhận tận nơi",
     },
   ],
   process: [
@@ -66,8 +66,8 @@ export const VI_COPY = {
       desc: "Bắt đúng bệnh, báo đúng giá. Khách hàng có quyền từ chối sửa mà không phải trả bất kỳ khoản phí kiểm tra nào.",
     },
     {
-      title: "Bảo hành dài hạn & Xuất VAT",
-      desc: "Chế độ bảo hành từ 6 đến 36 tháng theo từng hạng mục, hỗ trợ xuất hóa đơn VAT đầy đủ cho khách doanh nghiệp.",
+      title: "Bảo hành rõ ràng & Xuất VAT",
+      desc: "Bảo hành theo phiếu từ 1 đến 36 tháng tùy hạng mục, linh kiện lỗi đổi mới 1-1 trong 1–3 ngày, hỗ trợ nhận bảo hành tận nơi và xuất hóa đơn VAT.",
     },
   ],
 } as const;

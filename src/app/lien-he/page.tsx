@@ -12,11 +12,27 @@ import {
 import { SITE } from "@/data/site";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 
+const CONTACT_TITLE = "Liên Hệ Conic Computer – Sửa Laptop, MacBook & PC Bình Chánh";
+const CONTACT_DESC =
+  "Liên hệ Conic Computer tại Block G15, KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh cũ), TP.HCM để kiểm tra và tư vấn sửa chữa máy tính miễn phí. Hotline/Zalo: 0973.535.854.";
+
 export const metadata: Metadata = {
-  title: "Liên Hệ Conic Computer - Trung Tâm Sửa Chữa Laptop, MacBook & PC TP.HCM",
-  description:
-    "Liên hệ Conic Computer tại KDC Conic 13B, Bình Chánh, TP.HCM để được kiểm tra và tư vấn sửa chữa laptop, MacBook, PC miễn phí. Hotline/Zalo: 0973.535.854.",
+  title: CONTACT_TITLE,
+  description: CONTACT_DESC,
   alternates: { canonical: "/lien-he/" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: `${SITE.domain}/lien-he/`,
+    siteName: SITE.name,
+    title: CONTACT_TITLE,
+    description: CONTACT_DESC,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: CONTACT_TITLE,
+    description: CONTACT_DESC,
+  },
 };
 
 export default function LienHePage() {
