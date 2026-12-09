@@ -133,7 +133,12 @@ export default function ChinhSachBaoHanhPage() {
             phiếu bàn giao khi khách nhận máy:
           </p>
 
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-border-subtle bg-surface">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Bảng thời hạn bảo hành theo nhóm dịch vụ"
+            className="mt-5 overflow-x-auto rounded-2xl border border-border-subtle bg-surface"
+          >
             <table className="w-full min-w-[540px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-border-subtle bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">

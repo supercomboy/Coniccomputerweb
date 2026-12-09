@@ -324,7 +324,12 @@ export function KeyboardTest() {
       </div>
 
       {/* Visual Keyboard */}
-      <div className="overflow-x-auto pb-2">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Sơ đồ bàn phím kiểm tra trực quan"
+        className="overflow-x-auto pb-2"
+      >
         <div className="min-w-[700px] space-y-4">
           <div className={`grid gap-4 ${showNumpad ? "lg:grid-cols-12" : ""}`}>
             <div className={showNumpad ? "lg:col-span-9" : ""}>

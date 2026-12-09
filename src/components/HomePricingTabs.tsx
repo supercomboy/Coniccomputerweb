@@ -31,7 +31,7 @@ export function HomePricingTabs({ categories = PRICING_CATEGORIES }: HomePricing
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveKey(category.key)}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                 isActive
                   ? "bg-brand-navy text-white shadow-sm"
                   : "text-ink-muted hover:text-ink"
@@ -45,7 +45,12 @@ export function HomePricingTabs({ categories = PRICING_CATEGORIES }: HomePricing
 
       {/* Pricing Table */}
       <div className="mt-5 overflow-hidden rounded-2xl border border-border-subtle bg-surface">
-        <div className="overflow-x-auto">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={`Bảng giá tham khảo ${activeCategory.label}`}
+          className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-brand-red"
+        >
           <table className="w-full min-w-[540px] border-collapse text-left">
             <thead>
               <tr className="border-b border-border-subtle bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -61,7 +66,9 @@ export function HomePricingTabs({ categories = PRICING_CATEGORIES }: HomePricing
                   <td className="px-5 py-3.5 text-right font-semibold text-brand-red tabular-nums">
                     {row.price}
                   </td>
-                  <td className="px-5 py-3.5 text-right text-ink-muted">{row.warranty}</td>
+                  <td className="px-5 py-3.5 text-right text-ink-muted tabular-nums">
+                    {row.warranty}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -76,7 +83,7 @@ export function HomePricingTabs({ categories = PRICING_CATEGORIES }: HomePricing
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <Link
               href={activeCategory.href}
-              className="inline-flex min-h-8 items-center gap-1.5 py-1 text-sm font-semibold text-brand-navy hover:text-brand-red"
+              className="inline-flex min-h-11 items-center gap-1.5 py-1 text-sm font-semibold text-ink transition-colors hover:text-brand-red"
             >
               Xem trang {activeCategory.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -85,14 +92,14 @@ export function HomePricingTabs({ categories = PRICING_CATEGORIES }: HomePricing
               href={SITE.zaloHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0068FF] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0056d6]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#0068FF] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#0056d6]"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               Hỏi giá qua Zalo
             </a>
             <a
               href={SITE.phoneHref}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-red px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-red-dark tabular-nums"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-red px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-red-dark tabular-nums"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               {SITE.phoneDisplay}

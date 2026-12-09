@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand-red: #ee1b24;
-  --color-brand-red-dark: #c8141c;
+  --color-brand-red: #d91620;
+  --color-brand-red-dark: #b51018;
   --color-brand-navy: #222531;
   --color-brand-navy-light: #2e3242;
   --color-surface: #ffffff;
@@ -10,13 +10,36 @@
   --color-border-subtle: #e2e8f0;
   --color-ink: #0f172a;
   --color-ink-muted: #475569;
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-heading), "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #0b1120;
+    --color-surface-muted: #111827;
+    --color-border-subtle: #1e293b;
+    --color-ink: #f8fafc;
+    --color-ink-muted: #cbd5e1;
+  }
+
+  .text-brand-red {
+    color: #ff6b72;
+  }
+
+  .hover\:text-brand-red:hover {
+    color: #ff858b;
+  }
+
+  .bg-red-50 {
+    background-color: rgba(217, 22, 32, 0.16);
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: light dark;
   }
 
   body {
@@ -29,14 +52,20 @@
   }
 
   ::selection {
-    background-color: rgba(238, 27, 36, 0.14);
-    color: #0f172a;
+    background-color: rgba(217, 22, 32, 0.16);
+    color: var(--color-ink);
   }
 
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  table td,
+  table th {
+    font-variant-numeric: tabular-nums;
   }
 
   a,
@@ -54,41 +83,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.96);
-    box-shadow: 0 0 0 0 rgba(238, 27, 36, 0.4);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(238, 27, 36, 0);
-  }
-  100% {
-    transform: scale(0.96);
-    box-shadow: 0 0 0 0 rgba(238, 27, 36, 0);
-  }
-}
-
-.animate-pulse-red {
-  animation: pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse-red {
-    animation: none;
-  }
-}
-
 /* Rich text rendering for Tiptap editor & published HTML blog posts */
 .article-content h2,
 .tiptap-editor h2 {
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   scroll-margin-top: 5.5rem;
+  font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0f172a;
+  color: var(--color-ink);
 }
 
 .article-content h3,
@@ -96,9 +101,10 @@
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   scroll-margin-top: 5.5rem;
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-ink);
 }
 
 .article-content p,
@@ -106,7 +112,7 @@
   margin-top: 0.9rem;
   margin-bottom: 0.9rem;
   line-height: 1.75;
-  color: #475569;
+  color: var(--color-ink-muted);
 }
 
 .article-content ul,
@@ -114,7 +120,7 @@
   margin: 1rem 0;
   list-style-type: disc;
   padding-left: 1.5rem;
-  color: #475569;
+  color: var(--color-ink-muted);
 }
 
 .article-content ol,
@@ -122,7 +128,7 @@
   margin: 1rem 0;
   list-style-type: decimal;
   padding-left: 1.5rem;
-  color: #475569;
+  color: var(--color-ink-muted);
 }
 
 .article-content li,
@@ -134,14 +140,20 @@
 .article-content strong,
 .tiptap-editor strong {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-ink);
 }
 
 .article-content a,
 .tiptap-editor a {
-  color: #ee1b24;
+  color: var(--color-brand-red);
   text-decoration: underline;
   font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+  .article-content a {
+    color: #ff6b72;
+  }
 }
 
 .article-content blockquote,
@@ -149,15 +161,15 @@
   margin: 1.25rem 0;
   padding: 0.75rem 1.1rem;
   border-radius: 0.75rem;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #334155;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-ink);
 }
 
 .article-content img {
   margin: 1.5rem 0;
   border-radius: 0.875rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border-subtle);
   max-width: 100%;
   height: auto;
 }
@@ -176,7 +188,7 @@
   text-align: center;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #64748b;
+  color: var(--color-ink-muted);
 }
 
 .tiptap-editor p.is-editor-empty:first-child::before {

@@ -219,14 +219,16 @@ export default function VeChungToiPage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   width={800}
                   height={600}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="flex items-start gap-2.5 p-4">
                   <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />

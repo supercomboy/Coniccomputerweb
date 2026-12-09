@@ -26,18 +26,18 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-surface/95 backdrop-blur-sm">
       {/* Top Bar */}
       <div className="bg-brand-navy text-slate-200">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 overflow-hidden px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 overflow-hidden px-4 py-0.5 text-xs sm:px-6 sm:py-1.5 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-x-5 gap-y-1">
             <a
               href={SITE.mapDirectHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 py-0.5 text-slate-200 transition-colors hover:text-white"
+              className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 py-2 text-slate-200 transition-colors hover:text-white sm:min-h-7 sm:py-0.5"
             >
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ff6b72]" aria-hidden="true" />
               <span className="truncate">{SITE.addressShort}</span>
             </a>
-            <span className="hidden min-h-6 shrink-0 items-center gap-1.5 py-0.5 text-slate-300 md:inline-flex">
+            <span className="hidden min-h-7 shrink-0 items-center gap-1.5 py-0.5 text-slate-300 md:inline-flex">
               <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
               {SITE.workingHours}
             </span>
@@ -48,7 +48,7 @@ export function Header() {
               href={SITE.facebookHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center py-0.5 font-medium text-slate-200 transition-colors hover:text-white"
+              className="inline-flex min-h-7 items-center py-0.5 font-medium text-slate-200 transition-colors hover:text-white"
             >
               Facebook
             </a>
@@ -57,7 +57,7 @@ export function Header() {
               href={SITE.zaloHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center py-0.5 font-medium text-slate-200 transition-colors hover:text-white"
+              className="inline-flex min-h-7 items-center py-0.5 font-medium text-slate-200 transition-colors hover:text-white"
             >
               Zalo hỗ trợ
             </a>
@@ -69,7 +69,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center focus-visible:rounded"
+          className="flex min-h-11 shrink-0 items-center rounded-lg bg-white px-2 py-1 focus-visible:rounded"
           aria-label="Trang chủ Conic Computer"
         >
           <img
@@ -77,7 +77,7 @@ export function Header() {
             alt="Logo Conic Computer"
             width={330}
             height={123}
-            className="h-9 w-auto object-contain sm:h-11"
+            className="h-8 w-auto object-contain sm:h-10"
           />
         </Link>
 
@@ -101,7 +101,7 @@ export function Header() {
               />
             </button>
 
-            <div className="invisible absolute left-0 top-full w-[540px] pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="invisible absolute left-0 top-full w-[540px] pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <div className="grid grid-cols-2 gap-1 rounded-xl border border-border-subtle bg-surface p-2 shadow-xl shadow-slate-900/10">
                 {NAV_SERVICES.map((service) => {
                   const active = pathname === service.href;
@@ -164,7 +164,7 @@ export function Header() {
         <div className="flex items-center gap-2.5">
           <a
             href={SITE.phoneHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-red px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-red-dark tabular-nums sm:px-4 sm:py-2.5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-red px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-red-dark tabular-nums sm:px-4 sm:py-2.5"
           >
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{SITE.phoneDisplay}</span>
@@ -173,7 +173,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle text-ink transition-colors hover:bg-surface-muted lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-subtle text-ink transition-colors hover:bg-surface-muted lg:hidden"
             aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
             aria-expanded={mobileOpen}
           >

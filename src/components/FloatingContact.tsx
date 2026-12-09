@@ -13,7 +13,7 @@ export function FloatingContact() {
           href={SITE.zaloHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 rounded-full bg-[#0068FF] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/20 transition-transform hover:-translate-y-0.5 hover:bg-[#0056d6]"
+          className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#0068FF] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/20 transition-colors hover:bg-[#0056d6]"
         >
           <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>Nhắn Zalo ngay</span>
@@ -21,7 +21,7 @@ export function FloatingContact() {
 
         <a
           href={SITE.phoneHref}
-          className="animate-pulse-red inline-flex items-center gap-2.5 rounded-full bg-brand-red px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-950/25 transition-transform hover:-translate-y-0.5 hover:bg-brand-red-dark tabular-nums"
+          className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-brand-red px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-950/25 transition-colors hover:bg-brand-red-dark tabular-nums"
         >
           <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>Gọi {SITE.phoneDisplay}</span>
@@ -36,7 +36,7 @@ export function FloatingContact() {
         <div className="mx-auto grid max-w-lg grid-cols-2 gap-2">
           <a
             href={SITE.phoneHref}
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-red px-2.5 py-3 text-[13px] font-semibold text-white shadow-sm active:scale-[0.99] tabular-nums"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-red px-2.5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-brand-red-dark tabular-nums"
           >
             <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Gọi {SITE.phoneDisplay}</span>
@@ -45,7 +45,7 @@ export function FloatingContact() {
             href={SITE.zaloHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0068FF] px-2.5 py-3 text-[13px] font-semibold text-white shadow-sm active:scale-[0.99]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0068FF] px-2.5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#0056d6]"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Chat Zalo ngay</span>

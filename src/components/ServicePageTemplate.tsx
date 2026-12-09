@@ -177,7 +177,12 @@ export function ServicePageTemplate({ service, pricing }: ServicePageTemplatePro
               Bảng giá {service.name.toLowerCase()} tham khảo
             </h2>
             <div className="mt-5 overflow-hidden rounded-2xl border border-border-subtle bg-surface">
-              <div className="overflow-x-auto">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label={`Bảng giá ${service.name}`}
+                className="overflow-x-auto"
+              >
                 <table className="w-full min-w-[480px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-border-subtle bg-surface-muted text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -193,7 +198,9 @@ export function ServicePageTemplate({ service, pricing }: ServicePageTemplatePro
                         <td className="px-5 py-3.5 text-right font-semibold text-brand-red tabular-nums">
                           {row.price}
                         </td>
-                        <td className="px-5 py-3.5 text-right text-ink-muted">{row.warranty}</td>
+                        <td className="px-5 py-3.5 text-right text-ink-muted tabular-nums">
+                          {row.warranty}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

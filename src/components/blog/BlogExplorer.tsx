@@ -107,7 +107,7 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
         <div className="space-y-8">
           {/* Featured Post */}
           {featured && (
-            <article className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md">
+            <article className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md">
               <Link href={`/${featured.slug}/`} className="grid lg:grid-cols-2">
                 <div className="overflow-hidden bg-surface-muted">
                   <img
@@ -115,7 +115,9 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                     alt={featured.imageAlt}
                     width={1024}
                     height={768}
-                    className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:h-full"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-64 w-full object-cover lg:h-full"
                   />
                 </div>
                 <div className="flex flex-col justify-between p-6 sm:p-8">
@@ -165,7 +167,7 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                 rest.length === 1 ? (
                   <article
                     key={post.slug}
-                    className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                    className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md"
                   >
                     <Link href={`/${post.slug}/`} className="grid lg:grid-cols-2">
                       <div className="overflow-hidden bg-surface-muted">
@@ -174,7 +176,9 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                           alt={post.imageAlt}
                           width={1024}
                           height={768}
-                          className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:h-full"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-60 w-full object-cover lg:h-full"
                         />
                       </div>
                       <div className="flex flex-col justify-between p-6 sm:p-8">
@@ -207,7 +211,7 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                 ) : (
                   <article
                     key={post.slug}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md"
                   >
                     <Link href={`/${post.slug}/`} className="flex flex-1 flex-col">
                       <img
@@ -215,6 +219,8 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                         alt={post.imageAlt}
                         width={1024}
                         height={768}
+                        loading="lazy"
+                        decoding="async"
                         className="aspect-[16/9] w-full object-cover"
                       />
                       <div className="flex flex-1 flex-col p-6">

@@ -66,7 +66,7 @@ export default function LienHePage() {
         <div className="grid gap-6 md:grid-cols-2">
           <a
             href={SITE.phoneHref}
-            className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-7 transition-all hover:border-brand-red hover:shadow-lg hover:shadow-red-900/5"
+            className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-7 transition-[border-color,box-shadow] duration-150 hover:border-brand-red hover:shadow-lg hover:shadow-red-900/5"
           >
             <div className="flex items-start gap-4">
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-red text-white">
@@ -94,7 +94,7 @@ export default function LienHePage() {
             href={SITE.zaloHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-7 transition-all hover:border-[#0068FF] hover:shadow-lg hover:shadow-blue-900/5"
+            className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-7 transition-[border-color,box-shadow] duration-150 hover:border-[#0068FF] hover:shadow-lg hover:shadow-blue-900/5"
           >
             <div className="flex items-start gap-4">
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0068FF] text-white">

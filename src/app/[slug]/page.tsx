@@ -336,13 +336,15 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 <Link
                   key={rel.slug}
                   href={`/${rel.slug}/`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md"
                 >
                   <img
                     src={rel.image}
                     alt={rel.imageAlt}
                     width={640}
                     height={360}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[16/9] w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col p-4">

@@ -96,20 +96,23 @@ export default async function HomePage() {
             </div>
 
             {/* 3 Trust Guarantees */}
-            <dl className="mt-10 grid gap-4 border-t border-border-subtle pt-6 sm:grid-cols-3">
+            <ul
+              role="list"
+              className="mt-10 grid gap-4 border-t border-border-subtle pt-6 sm:grid-cols-3"
+            >
               {VI_COPY.badges.map((item) => (
-                <div key={item.title} className="flex items-start gap-2.5">
+                <li key={item.title} className="flex items-start gap-2.5">
                   <CheckCircle2
                     className="mt-0.5 h-5 w-5 shrink-0 text-brand-red"
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="text-sm font-semibold text-ink">{item.title}</dt>
-                    <dd className="mt-0.5 text-xs leading-relaxed text-ink-muted">{item.desc}</dd>
+                    <p className="text-sm font-semibold text-ink">{item.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{item.desc}</p>
                   </div>
-                </div>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
 
           {/* Right: Real Workshop Image + Direct Info Strip */}
@@ -120,6 +123,8 @@ export default async function HomePage() {
                 alt="Kỹ thuật viên Conic Computer kiểm tra và vệ sinh tra keo tản nhiệt Arctic MX-4 / Honeywell cho laptop"
                 width={1024}
                 height={768}
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="flex flex-col gap-2.5 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -131,7 +136,7 @@ export default async function HomePage() {
                   href={SITE.mapDirectHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-1.5 py-1 text-sm font-semibold text-brand-red hover:text-brand-red-dark"
+                  className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-semibold text-brand-red transition-colors hover:text-brand-red-dark"
                 >
                   Chỉ đường
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -160,7 +165,7 @@ export default async function HomePage() {
             <Link
               key={service.slug}
               href={`/${service.slug}/`}
-              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6 transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5"
+              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6 transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -168,17 +173,17 @@ export default async function HomePage() {
                     <ServiceIcon icon={service.icon} />
                   </span>
                   <ArrowRight
-                    className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-red"
+                    className="h-5 w-5 text-slate-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-brand-red"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-ink group-hover:text-brand-red">
+                <h3 className="mt-5 text-xl font-bold text-ink transition-colors group-hover:text-brand-red">
                   {service.shortTitle}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{service.lead}</p>
               </div>
 
-              <div className="mt-6 border-t border-border-subtle pt-4 text-sm font-semibold text-brand-navy group-hover:text-brand-red">
+              <div className="mt-6 border-t border-border-subtle pt-4 text-sm font-semibold text-ink transition-colors group-hover:text-brand-red">
                 Xem chi tiết &amp; bảng giá
               </div>
             </Link>
@@ -193,11 +198,11 @@ export default async function HomePage() {
               href={`/${service.slug}/`}
               className="group flex items-start gap-4 rounded-xl border border-border-subtle bg-surface-muted/70 p-5 transition-colors hover:border-slate-300 hover:bg-surface"
             >
-              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs">
+              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface shadow-xs">
                 <ServiceIcon icon={service.icon} />
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-bold text-ink group-hover:text-brand-red">
+                <h3 className="text-base font-bold text-ink transition-colors group-hover:text-brand-red">
                   {service.name}
                 </h3>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
@@ -220,7 +225,7 @@ export default async function HomePage() {
           </div>
           <Link
             href={SITE.deviceTestHref}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-navy bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-brand-navy bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
           >
             Mở Device Test
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -263,7 +268,7 @@ export default async function HomePage() {
                 {item.step}
               </span>
               <h3 className="mt-4 text-base font-bold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+              <p className="mt-2 text-pretty text-sm leading-relaxed text-ink-muted">{item.desc}</p>
             </li>
           ))}
         </ol>
@@ -332,7 +337,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/tai-nguyen/"
-            className="inline-flex min-h-8 items-center gap-1.5 py-1 text-sm font-semibold text-brand-red hover:text-brand-red-dark"
+            className="inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-semibold text-brand-red transition-colors hover:text-brand-red-dark"
           >
             Xem tất cả bài viết
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -343,7 +348,7 @@ export default async function HomePage() {
           {latestPosts.map((post) => (
             <article
               key={post.slug}
-              className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-all hover:border-slate-300 hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-md"
             >
               <Link href={`/${post.slug}/`} className="block">
                 <img
@@ -351,6 +356,8 @@ export default async function HomePage() {
                   alt={post.imageAlt}
                   width={1024}
                   height={768}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[16/9] w-full object-cover"
                 />
                 <div className="p-6">
@@ -361,7 +368,7 @@ export default async function HomePage() {
                     <span aria-hidden="true">•</span>
                     <span>{post.readingTime}</span>
                   </div>
-                  <h3 className="mt-2.5 text-lg font-bold text-ink group-hover:text-brand-red">
+                  <h3 className="mt-2.5 text-lg font-bold text-ink transition-colors group-hover:text-brand-red">
                     {post.title}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">

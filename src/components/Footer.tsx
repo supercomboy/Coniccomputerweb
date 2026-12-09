@@ -17,6 +17,8 @@ export function Footer() {
                 alt="Conic Computer Logo"
                 width={330}
                 height={123}
+                loading="lazy"
+                decoding="async"
                 className="h-9 w-auto object-contain"
               />
             </Link>
@@ -30,7 +32,7 @@ export function Footer() {
               <li>
                 <a
                   href={SITE.phoneHref}
-                  className="inline-flex min-h-7 items-center gap-2 py-0.5 font-semibold text-white transition-colors hover:text-red-400 tabular-nums"
+                  className="inline-flex min-h-11 items-center gap-2 py-1 font-semibold text-white transition-colors hover:text-red-300 tabular-nums lg:min-h-8"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
                   Hotline / Zalo: {SITE.phoneDisplay}
@@ -39,7 +41,7 @@ export function Footer() {
               <li>
                 <a
                   href={SITE.emailHref}
-                  className="inline-flex min-h-7 items-center gap-2 py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                   {SITE.email}
@@ -60,7 +62,7 @@ export function Footer() {
                 href={SITE.zaloHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0068FF] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#0068FF] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0056d6] lg:min-h-9"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Chat Zalo
@@ -69,7 +71,7 @@ export function Footer() {
                 href={SITE.facebookHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy-light px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-navy-light px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700 lg:min-h-9"
               >
                 Facebook Fanpage
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -78,7 +80,7 @@ export function Footer() {
                 href={SITE.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy-light px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-navy-light px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700 lg:min-h-9"
               >
                 WhatsApp
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -96,7 +98,7 @@ export function Footer() {
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                    className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                   >
                     {service.label}
                   </Link>
@@ -112,7 +114,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ve-chung-toi/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Về chúng tôi
                 </Link>
@@ -120,7 +122,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/tai-nguyen/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Tin tức công nghệ
                 </Link>
@@ -128,7 +130,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/tuyen-dung/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Tuyển dụng
                 </Link>
@@ -136,7 +138,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/lien-he/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Liên hệ
                 </Link>
@@ -144,7 +146,7 @@ export function Footer() {
               <li>
                 <Link
                   href={SITE.deviceTestHref}
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Device Test
                 </Link>
@@ -154,7 +156,7 @@ export function Footer() {
                   href={SITE.crmHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-7 items-center gap-1 py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-1 py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Thông Tin Khách Hàng
                   <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
@@ -172,7 +174,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/chinh-sach-bao-mat/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Chính sách bảo mật dữ liệu
                 </Link>
@@ -180,7 +182,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ve-chung-toi/#quy-trinh"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Quy trình ký tên linh kiện
                 </Link>
@@ -188,7 +190,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/chinh-sach-bao-hanh/"
-                  className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Hướng dẫn bảo hành &amp; đổi trả
                 </Link>
@@ -198,7 +200,7 @@ export function Footer() {
                   href={SITE.mapDirectHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-7 items-center gap-1 py-0.5 text-slate-300 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-1 py-1 text-slate-300 transition-colors hover:text-white lg:min-h-8"
                 >
                   Chỉ đường trên Google Maps
                   <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />

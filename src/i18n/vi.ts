@@ -39,7 +39,7 @@ export const VI_COPY = {
     {
       step: "03",
       title: "Báo giá trọn gói minh bạch",
-      desc: "Đề xuất phương án tiết kiệm nhất và báo giá rõ ràng trước khi làm. Cam kết không phát sinh chi phí ẩn.",
+      desc: "Đề xuất phương án tối ưu và báo giá trọn gói trước khi làm, cam kết không phát sinh thêm chi phí.",
     },
     {
       step: "04",
