@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { LocalBusinessJsonLd } from "@/components/JsonLd";
+import { GoogleAnalytics } from "@/components/Analytics";
 import { SITE } from "@/data/site";
 
 const inter = Inter({
@@ -61,6 +62,7 @@ export default function RootLayout({
           Chuyển đến nội dung chính
         </a>
         <LocalBusinessJsonLd />
+        <GoogleAnalytics />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
