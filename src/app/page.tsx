@@ -211,13 +211,13 @@ export default async function HomePage() {
               Sử dụng công cụ Device Test trực tuyến miễn phí ngay trên trình duyệt của bạn.
             </p>
           </div>
-          <a
+          <Link
             href={SITE.deviceTestHref}
             className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-navy bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-light"
           >
             Mở Device Test
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </section>
 

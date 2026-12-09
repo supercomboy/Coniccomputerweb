@@ -142,12 +142,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
+                <Link
                   href={SITE.deviceTestHref}
                   className="inline-flex min-h-7 items-center py-0.5 text-slate-300 transition-colors hover:text-white"
                 >
                   Device Test
-                </a>
+                </Link>
               </li>
               <li>
                 <a

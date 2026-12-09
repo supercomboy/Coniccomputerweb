@@ -12,6 +12,7 @@ const RESERVED_SLUGS = new Set([
   "tuyen-dung",
   "chinh-sach-bao-mat",
   "tai-nguyen",
+  "device-test",
   "sitemap.xml",
   "robots.txt",
   "en",

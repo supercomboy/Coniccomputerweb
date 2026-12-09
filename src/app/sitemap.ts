@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.domain}/ve-chung-toi/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.domain}/lien-he/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.domain}/tai-nguyen/`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE.domain}/device-test/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.domain}/tuyen-dung/`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.domain}/chinh-sach-bao-mat/`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
   ];

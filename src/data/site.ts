@@ -24,7 +24,7 @@ export const SITE = {
     longitude: 106.642501,
   },
   crmHref: "https://coniccomputer-crm.onrender.com/",
-  deviceTestHref: "https://supercomboy.github.io/mqhwtest/",
+  deviceTestHref: "/device-test/",
   logoSvg: "/images/logo/logo.png",
   logoPng: "/images/logo/logo.png",
   iconPng: "/images/logo/icon.png",
@@ -65,7 +65,7 @@ export const NAV_SERVICES = [
 ] as const;
 
 export const NAV_LINKS = [
-  { label: "Device Test", href: SITE.deviceTestHref, external: true, openInNewTab: false },
+  { label: "Device Test", href: SITE.deviceTestHref, external: false, openInNewTab: false },
   { label: "Thông Tin Khách Hàng", href: SITE.crmHref, external: true, openInNewTab: true },
   { label: "Tin tức", href: "/tai-nguyen/", external: false, openInNewTab: false },
   { label: "Về chúng tôi", href: "/ve-chung-toi/", external: false, openInNewTab: false },
