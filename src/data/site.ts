@@ -18,7 +18,7 @@ export const SITE = {
   addressShort: "Block G15, KDC Conic 13B, Xã Bình Hưng (Bình Chánh cũ), TP.HCM",
   workingHours: "08:00 – 20:00 (Thứ 2 – Chủ Nhật)",
   mapEmbedSrc:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d106.642501!3d10.710147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8660e41106dbfcb7%3A0x3bffe5bcaad2bfac!2sConic%20Computer!5e0!3m2!1svi!2svn!4v1733218800000!5m2!1svi!2svn",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4389.936387521089!2d106.642501!3d10.710147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8660e41106dbfcb7%3A0x3bffe5bcaad2bfac!2sConic%20Computer!5e1!3m2!1svi!2s!4v1796863844028!5m2!1svi!2s",
   mapDirectHref: "https://maps.app.goo.gl/DoLiZyyJKfnfZ5YJ9",
   geo: {
     latitude: 10.710147,
