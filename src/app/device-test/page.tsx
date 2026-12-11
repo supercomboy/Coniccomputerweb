@@ -4,9 +4,10 @@ import { ChevronRight, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { DeviceTestSuite } from "@/components/device-test/DeviceTestSuite";
 import { SITE } from "@/data/site";
 
-const PAGE_TITLE = "Device Test Online — Kiểm Tra Bàn Phím, Camera, Mic, Loa & Màn Hình LCD | Conic Computer";
+const PAGE_TITLE =
+  "Device Test Online — Test Bàn Phím, Camera, Mic, Loa, LCD & Stress Test CPU/GPU | Conic Computer";
 const PAGE_DESCRIPTION =
-  "Công cụ kiểm tra phần cứng Laptop, MacBook, PC miễn phí trực tiếp trên trình duyệt: Test Keyboard, Test Camera, Test Microphone, Test Speaker và Test Màn hình LCD điểm chết.";
+  "Công cụ kiểm tra phần cứng Laptop, MacBook, PC miễn phí trực tiếp trên trình duyệt: Test Keyboard, Camera, Microphone, Speaker, Màn hình LCD và Stress Test CPU/GPU.";
 const PAGE_URL = `${SITE.domain}/device-test/`;
 
 export const metadata: Metadata = {
@@ -87,7 +88,8 @@ export default function DeviceTestPage() {
                 Device Test — Kiểm Tra Phần Cứng Máy Tính Online
               </h1>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                Tự kiểm tra nhanh <strong>Bàn phím, Camera, Microphone, Loa và Màn hình LCD</strong>{" "}
+                Tự kiểm tra nhanh{" "}
+                <strong>Bàn phím, Camera, Microphone, Loa, Màn hình LCD và Stress Test CPU/GPU</strong>{" "}
                 ngay trên trình duyệt mà không cần cài phần mềm.
               </p>
             </div>
