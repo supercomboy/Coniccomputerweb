@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ConicMark 3D — GPU Stress Test | Conic Computer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: rgba(11, 14, 23, 0.92);
+      --panel-inner: rgba(7, 10, 18, 0.92);
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+    #canvas-host { position: fixed; inset: 0; cursor: grab; }
+    #canvas-host:active { cursor: grabbing; }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+    /* Top HUD */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 10px 20px; background: rgba(11, 14, 23, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .gpu-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+    .metrics { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .fps-val { font-size: 24px; font-weight: 700; line-height: 1; color: var(--cyan); }
+    .unit { font-size: 11px; color: var(--muted); margin-left: 4px; }
+    .sub-metric { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
+    .sub-label { font-size: 11px; color: var(--muted); }
+    .divider { width: 1px; height: 20px; background: var(--border); }
+    .status { font-size: 12px; font-weight: 500; white-space: nowrap; }
+
+    /* Centered Bottom Dock */
+    .dock-outer {
+      position: fixed; left: 0; right: 0; bottom: 14px; z-index: 20;
+      display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
+    }
+    .dock-inner {
+      width: 100%; max-width: 1160px; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dock-inner.collapsed { transform: translateY(calc(100% - 28px)); }
+    .dock-handle-wrap { display: flex; justify-content: center; }
+    .dock-handle {
+      pointer-events: auto; background: var(--panel); color: #cbd5e1;
+      border: 1px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0;
+      padding: 4px 14px; font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .dock-handle:hover { color: #fff; }
+    .dock-body {
+      pointer-events: auto; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .dock-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
+    .controls-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: var(--panel-inner); color: #cbd5e1; border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: background 150ms, color 150ms, border-color 150ms;
+    }
+    .btn:hover { border-color: #475569; color: #fff; }
+    .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #020617; font-weight: 600; }
+    .btn-primary:hover { background: #22d3ee; color: #020617; }
+    .btn-danger { background: var(--rose); border-color: var(--rose); color: #fff; font-weight: 600; }
+    .btn-amber { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .seg { display: inline-flex; background: var(--panel-inner); border: 1px solid var(--border); border-radius: 6px; padding: 2px; }
+    .seg button {
+      background: transparent; border: 0; color: var(--muted); font-size: 10px; font-weight: 500;
+      padding: 3px 7px; border-radius: 4px; cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: #334155; color: #fff; }
+    input[type="range"] {
+      width: 100%; height: 6px; appearance: none; background: #1e293b; border-radius: 3px; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none; width: 16px; height: 16px; border-radius: 3px;
+      background: var(--cyan); border: 2px solid var(--bg); cursor: pointer;
+    }
+    .toggles-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+      border-top: 1px solid rgba(30, 41, 59, 0.85); padding-top: 10px;
+    }
+    .toggle-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+    .charts-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .chart-card {
+      background: var(--panel-inner); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .chart-title { font-size: 12px; font-weight: 600; }
+    .chart-sub { font-size: 10px; color: #64748b; }
+    .chart-val { font-size: 16px; font-weight: 700; line-height: 1; }
+    .chart-peak { font-size: 10px; color: #64748b; margin-top: 2px; text-align: right; }
+    .chart-svg { width: 100%; height: 64px; margin-top: 8px; display: block; }
+    .chart-foot { font-size: 10px; color: #64748b; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ramp-banner {
+      display: none; margin-bottom: 10px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid rgba(6, 182, 212, 0.4); background: #0a1624;
+      font-size: 12px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .progress-track { height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--cyan); width: 0%; transition: width 150ms linear; }
+
+    @media (max-width: 960px) {
+      .dock-grid { grid-template-columns: 1fr; }
+      .charts-col { grid-template-columns: 1fr 1fr 1fr; }
+      .gpu-name, .hide-sm { display: none; }
+    }
+    @media (max-width: 640px) {
+      .charts-col { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-title">ConicMark 3D</span>
+      <span style="color:#475569" class="hide-sm">·</span>
+      <span id="gpu-name" class="gpu-name">Đang nhận diện GPU...</span>
+    </div>
+    <div class="metrics">
+      <div><span id="fps-val" class="mono fps-val">--</span><span class="mono unit">FPS</span></div>
+      <div class="divider hide-sm"></div>
+      <div class="sub-metric hide-sm"><span class="sub-label">1% Low</span><span id="low1-val" class="mono">--</span></div>
+      <div class="sub-metric hide-sm"><span id="ft-val" class="mono">--</span><span class="mono sub-label">ms</span></div>
+      <div class="sub-metric hide-sm"><span class="sub-label">Tam giác</span><span id="tri-val" class="mono">--</span></div>
+      <div class="divider hide-sm"></div>
+      <div id="status-el" class="status" style="color:var(--emerald)">● Ổn định</div>
+      <button id="btn-fullscreen" class="btn" type="button" title="Phóng to toàn màn hình (F)">Toàn màn hình</button>
+    </div>
+  </header>
+
+  <div class="dock-outer">
+    <div id="dock-inner" class="dock-inner">
+      <div class="dock-handle-wrap">
+        <button id="toggle-dock" class="dock-handle" type="button">▾ Ẩn bảng điều khiển (H)</button>
+      </div>
+      <div class="dock-body">
+        <div id="ramp-summary" class="ramp-banner"></div>
+        <div class="dock-grid">
+          <div class="controls-col">
+            <div class="row-between">
+              <div>
+                <span class="sub-label">Số hình khối 3D </span>
+                <strong id="obj-count" class="mono" style="font-size:18px;margin-left:6px">800</strong>
+                <span class="mono sub-label"> / 25.000</span>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button id="btn-ramp" class="btn btn-primary" type="button">Tăng tải tự động</button>
+                <button id="btn-pause" class="btn" type="button">Tạm dừng</button>
+                <button id="btn-reset" class="btn" type="button">Đặt lại</button>
+              </div>
+            </div>
+
+            <div id="manual-box">
+              <input id="obj-slider" type="range" min="100" max="25000" step="100" value="800" />
+              <div class="row-between" style="margin-top:8px">
+                <div style="display:flex;gap:4px">
+                  <button class="btn mono" type="button" data-delta="-500">-500</button>
+                  <button class="btn mono" type="button" data-delta="500">+500</button>
+                  <button class="btn mono" type="button" data-delta="2000">+2K</button>
+                  <button class="btn mono" type="button" data-delta="5000">+5K</button>
+                </div>
+                <div style="display:flex;gap:4px">
+                  <button class="btn mono" type="button" data-set="10000">10K</button>
+                  <button class="btn btn-amber mono" type="button" data-set="25000">Tối đa</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="ramp-box" style="display:none;background:#070d18;border:1px solid rgba(6,182,212,0.3);border-radius:8px;padding:8px 10px">
+              <div class="row-between" style="font-size:12px">
+                <span id="ramp-label" style="color:#67e8f9;font-weight:600">Đang chạy...</span>
+                <span id="ramp-time" class="mono sub-label">0s</span>
+              </div>
+              <div class="progress-track"><div id="ramp-bar" class="progress-fill"></div></div>
+            </div>
+
+            <div class="toggles-grid">
+              <div class="toggle-item">
+                <span>Đổ bóng</span>
+                <div class="seg" id="seg-shadow">
+                  <button type="button" data-val="0">Tắt</button>
+                  <button type="button" data-val="1024" class="active">1K</button>
+                  <button type="button" data-val="2048">2K</button>
+                </div>
+              </div>
+              <div class="toggle-item">
+                <span>Độ phân giải</span>
+                <div class="seg" id="seg-res">
+                  <button type="button" data-val="0.5">0.5x</button>
+                  <button type="button" data-val="1" class="active">1x</button>
+                  <button type="button" data-val="1.5">1.5x</button>
+                  <button type="button" data-val="2">2x</button>
+                </div>
+              </div>
+              <div class="toggle-item">
+                <span>Lưới đa giác</span>
+                <div class="seg" id="seg-detail">
+                  <button type="button" data-val="low">Thấp</button>
+                  <button type="button" data-val="medium" class="active">Trung</button>
+                  <button type="button" data-val="high">Cao</button>
+                </div>
+              </div>
+              <div class="toggle-item">
+                <button id="btn-pbr" type="button" class="btn" style="border-color:rgba(6,182,212,0.45);color:#67e8f9">PBR Bật</button>
+                <div class="seg" id="seg-cam">
+                  <button type="button" data-val="orbit" class="active">Quỹ đạo</button>
+                  <button type="button" data-val="closeup">Cận lõi</button>
+                  <button type="button" data-val="overview">Toàn cảnh</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-col">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div><div class="chart-title">Nhiệt độ GPU</div><div class="chart-sub">Ước tính nhiệt tải</div></div>
+                <div><div class="mono chart-val"><span id="c-temp">41.0</span><span class="unit">°C</span></div><div id="p-temp" class="mono chart-peak">Đỉnh 41.0</div></div>
+              </div>
+              <svg id="svg-temp" class="chart-svg" viewBox="0 0 220 64" preserveAspectRatio="none"></svg>
+              <div id="f-temp" class="mono chart-foot">Tải ước tính 14% · Ngưỡng 80°C</div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <div><div class="chart-title">Mức dùng VRAM</div><div class="chart-sub">Cấp phát WebGL</div></div>
+                <div><div class="mono chart-val"><span id="c-vram">0</span><span class="unit">MB</span></div><div id="p-vram" class="mono chart-peak">Đỉnh 0</div></div>
+              </div>
+              <svg id="svg-vram" class="chart-svg" viewBox="0 0 220 64" preserveAspectRatio="none"></svg>
+              <div id="f-vram" class="mono chart-foot">Đang đo bộ đệm WebGL...</div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <div><div class="chart-title">Frame Time</div><div class="chart-sub">Nhịp dựng hình</div></div>
+                <div><div class="mono chart-val"><span id="c-ft">16.7</span><span class="unit">ms</span></div><div id="p-ft" class="mono chart-peak">Đỉnh 16.7</div></div>
+              </div>
+              <svg id="svg-ft" class="chart-svg" viewBox="0 0 220 64" preserveAspectRatio="none"></svg>
+              <div id="f-ft" class="mono chart-foot">Đang ghi nhận khung hình...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const MAX_OBJECTS = 25000;
+    const COHORTS = 4;
+    const PER_COHORT = Math.ceil(MAX_OBJECTS / COHORTS);
+    const RAMP_STAGES = [
+      { objects: 500, detail: 'medium', duration: 4, label: 'Mức 1 · Khởi động' },
+      { objects: 2000, detail: 'medium', duration: 4, label: 'Mức 2 · Tải trung bình' },
+      { objects: 5000, detail: 'medium', duration: 4, label: 'Mức 3 · Áp lực hình học' },
+      { objects: 10000, detail: 'high', duration: 4, label: 'Mức 4 · Mật độ cao' },
+      { objects: 16000, detail: 'high', duration: 4, label: 'Mức 5 · Chịu tải nặng' },
+      { objects: 22000, detail: 'high', duration: 4, label: 'Mức 6 · Cực hạn GPU' },
+    ];
+    const CAM_PRESETS = {
+      orbit: { pos: new THREE.Vector3(0, 6.2, 21.5), target: new THREE.Vector3(0, -1.2, 0) },
+      closeup: { pos: new THREE.Vector3(5.4, 2.3, 8.8), target: new THREE.Vector3(0, -0.5, 0) },
+      overview: { pos: new THREE.Vector3(0, 20.5, 31.0), target: new THREE.Vector3(0, -1.4, 0) },
+    };
+
+    const state = {
+      objectCount: 800, shadowSize: 1024, resScale: 1, detail: 'medium',
+      pbr: true, paused: false, autoPausedByTab: false, cam: 'orbit', camLerp: false, collapsed: false
+    };
+
+    const host = document.getElementById('canvas-host');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    host.appendChild(renderer.domElement);
+
+    // Detect GPU name
+    const gl = renderer.getContext();
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    let gpuName = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || 'WebGL GPU');
+    const m = gpuName.match(/ANGLE\s*\(([^)]+)\)/i);
+    if (m) gpuName = m[1].split(',').map(s => s.trim()).filter(s => !/^Direct3D|^OpenGL|^Metal|^Vulkan|^Google/i.test(s)).pop() || gpuName;
+    document.getElementById('gpu-name').textContent = gpuName;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#07090e');
+    scene.fog = new THREE.FogExp2('#07090e', 0.0145);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.25, 220);
+    camera.position.copy(CAM_PRESETS.orbit.pos);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(CAM_PRESETS.orbit.target);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.minDistance = 6.5;
+    controls.maxDistance = 56;
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    // Lighting
+    scene.add(new THREE.HemisphereLight('#8ec5ff', '#111827', 0.95));
+    const keyLight = new THREE.DirectionalLight('#fff2df', 2.55);
+    keyLight.position.set(16, 24, 18);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -22; keyLight.shadow.camera.right = 22;
+    keyLight.shadow.camera.top = 22; keyLight.shadow.camera.bottom = -22;
+    keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight('#38bdf8', 1.35);
+    rimLight.position.set(-18, 10, -16);
+    scene.add(rimLight);
+
+    // Central Gyroscope Core
+    const core = new THREE.Group();
+    const matTit = new THREE.MeshPhysicalMaterial({ color: '#c8d4e3', metalness: 0.92, roughness: 0.28, clearcoat: 0.45 });
+    const matChrome = new THREE.MeshPhysicalMaterial({ color: '#e2ecfa', metalness: 0.98, roughness: 0.1, clearcoat: 0.9 });
+    const matCyan = new THREE.MeshPhysicalMaterial({ color: '#0891b2', emissive: '#06b6d4', emissiveIntensity: 0.45, roughness: 0.14, clearcoat: 1 });
+    const outerGimbal = new THREE.Mesh(new THREE.TorusGeometry(4.1, 0.2, 24, 90), matTit);
+    const innerGimbal = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.16, 20, 80), matChrome);
+    const crystal = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), matCyan);
+    [outerGimbal, innerGimbal, crystal].forEach(o => { o.castShadow = true; o.receiveShadow = true; });
+    core.add(outerGimbal, innerGimbal, crystal);
+    scene.add(core);
+
+    // Orbital Cohorts
+    function makeGeos(detail) {
+      if (detail === 'low') return [new THREE.TorusKnotGeometry(0.35, 0.11, 28, 6), new THREE.IcosahedronGeometry(0.4, 0), new THREE.CylinderGeometry(0.34, 0.34, 0.54, 6), new THREE.OctahedronGeometry(0.42, 0)];
+      if (detail === 'high') return [new THREE.TorusKnotGeometry(0.35, 0.11, 96, 16), new THREE.IcosahedronGeometry(0.4, 2), new THREE.CylinderGeometry(0.34, 0.34, 0.54, 24), new THREE.OctahedronGeometry(0.42, 2)];
+      return [new THREE.TorusKnotGeometry(0.35, 0.11, 52, 10), new THREE.IcosahedronGeometry(0.4, 1), new THREE.CylinderGeometry(0.34, 0.34, 0.54, 12), new THREE.OctahedronGeometry(0.42, 1)];
+    }
+
+    const cohortMats = [
+      new THREE.MeshPhysicalMaterial({ color: '#dce8f7', metalness: 0.94, roughness: 0.16, clearcoat: 0.85 }),
+      new THREE.MeshPhysicalMaterial({ color: '#9db4d0', metalness: 0.86, roughness: 0.34, clearcoat: 0.25 }),
+      new THREE.MeshPhysicalMaterial({ color: '#d89955', metalness: 0.92, roughness: 0.24, clearcoat: 0.45 }),
+      new THREE.MeshPhysicalMaterial({ color: '#38bdf8', metalness: 0.62, roughness: 0.15, clearcoat: 1.0 }),
+    ];
+    const palettes = [['#e2e8f0','#bae6fd'], ['#94a3b8','#cbd5e1'], ['#f59e0b','#e2a362'], ['#06b6d4','#67e8f9']];
+    const geos = makeGeos('medium');
+    let seed = 918273;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const cTmp = new THREE.Color();
+
+    const cohorts = geos.map((geo, c) => {
+      const mesh = new THREE.InstancedMesh(geo, cohortMats[c], PER_COHORT);
+      mesh.frustumCulled = false;
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      const d = {
+        mesh, radius: new Float32Array(PER_COHORT), angle: new Float32Array(PER_COHORT),
+        speed: new Float32Array(PER_COHORT), yOff: new Float32Array(PER_COHORT),
+        yAmp: new Float32Array(PER_COHORT), phase: new Float32Array(PER_COHORT),
+        sx: new Float32Array(PER_COHORT), sy: new Float32Array(PER_COHORT), sc: new Float32Array(PER_COHORT)
+      };
+      for (let i = 0; i < PER_COHORT; i++) {
+        const t = Math.pow(i / PER_COHORT, 0.58);
+        d.radius[i] = 6.4 + t * 21.5 + (rand() - 0.5) * 2.4;
+        d.angle[i] = rand() * Math.PI * 2;
+        d.speed[i] = (i % 5 === 0 ? -1 : 1) * (0.14 + 3.2 / (d.radius[i] + 2.5)) * (0.75 + rand() * 0.5);
+        d.yOff[i] = (rand() - 0.5) * (3.2 + t * 8.5);
+        d.yAmp[i] = 0.25 + rand() * 0.95;
+        d.phase[i] = rand() * Math.PI * 2;
+        d.sx[i] = (rand() - 0.5) * 2.2; d.sy[i] = (rand() - 0.5) * 2.4;
+        d.sc[i] = (0.58 + rand() * 0.56) * (1 - t * 0.22);
+        cTmp.set(palettes[c][i % palettes[c].length]);
+        mesh.setColorAt(i, cTmp);
+      }
+      mesh.instanceColor.needsUpdate = true;
+      scene.add(mesh);
+      return d;
+    });
+
+    function applyCount(n) {
+      state.objectCount = Math.min(MAX_OBJECTS, Math.max(100, Math.round(n)));
+      document.getElementById('obj-count').textContent = state.objectCount.toLocaleString('vi-VN');
+      document.getElementById('obj-slider').value = state.objectCount;
+      const base = Math.floor(state.objectCount / COHORTS);
+      const rem = state.objectCount % COHORTS;
+      cohorts.forEach((c, idx) => { c.mesh.count = base + (idx < rem ? 1 : 0); });
+    }
+
+    function applyDetail(v) {
+      if (state.detail === v) return;
+      state.detail = v;
+      const ng = makeGeos(v);
+      cohorts.forEach((c, i) => { c.mesh.geometry.dispose(); c.mesh.geometry = ng[i]; });
+      const seg = document.getElementById('seg-detail');
+      seg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.val === v));
+    }
+
+    applyCount(800);
+
+    function updateOrbits(t) {
+      for (let c = 0; c < COHORTS; c++) {
+        const d = cohorts[c], arr = d.mesh.instanceMatrix.array, n = d.mesh.count;
+        for (let i = 0; i < n; i++) {
+          const a = d.angle[i] + t * d.speed[i], r = d.radius[i];
+          const rx = d.phase[i] + t * d.sx[i], ry = a + t * d.sy[i], s = d.sc[i];
+          const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+          const o = i * 16;
+          arr[o] = cy * s; arr[o+1] = 0; arr[o+2] = -sy * s; arr[o+3] = 0;
+          arr[o+4] = sy * sx * s; arr[o+5] = cx * s; arr[o+6] = cy * sx * s; arr[o+7] = 0;
+          arr[o+8] = sy * cx * s; arr[o+9] = -sx * s; arr[o+10] = cy * cx * s; arr[o+11] = 0;
+          arr[o+12] = Math.cos(a) * r; arr[o+13] = d.yOff[i] + Math.sin(t + d.phase[i]) * d.yAmp[i]; arr[o+14] = Math.sin(a) * r; arr[o+15] = 1;
+        }
+        d.mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
+
+    // Telemetry & Sparkline helper
+    const frameBuf = new Float32Array(180);
+    let fCur = 0, fFill = 0, tempC = 41, loadPct = 14;
+    const histTemp = [], histVram = [], histFt = [];
+    let latestSnap = { fps: 60, low1: 55, tempC: 41, vramMb: 80 };
+
+    function renderSpark(svgId, arr, minV, maxV, color, refVal, refLabel) {
+      const svg = document.getElementById(svgId);
+      const peak = arr.length ? Math.max(...arr) : 0;
+      const dynMax = Math.max(maxV, peak * 1.12);
+      const span = Math.max(0.01, dynMax - minV);
+      const pts = arr.map((v, i) => {
+        const x = arr.length === 1 ? 220 : (i / (arr.length - 1)) * 220;
+        const clamped = Math.min(Math.max(v, minV), dynMax);
+        return [x, 6 + (1 - (clamped - minV) / span) * 52];
+      });
+      const dLine = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const dArea = pts.length ? `${dLine} L${pts[pts.length-1][0].toFixed(1)},64 L0,64 Z` : '';
+      let refSvg = '';
+      if (refVal != null && refVal >= minV && refVal <= dynMax) {
+        const ry = 6 + (1 - (refVal - minV) / span) * 52;
+        refSvg = `<line x1="0" y1="${ry}" x2="220" y2="${ry}" stroke="#64748b" stroke-width="0.8" stroke-dasharray="3 3"/><text x="218" y="${Math.max(10, ry - 3)}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono">${refLabel}</text>`;
+      }
+      svg.innerHTML = `<line x1="0" y1="6" x2="220" y2="6" stroke="#1e293b" stroke-width="0.7"/><line x1="0" y1="32" x2="220" y2="32" stroke="#1e293b" stroke-width="0.7"/><line x1="0" y1="58" x2="220" y2="58" stroke="#1e293b" stroke-width="0.7"/>${refSvg}${dArea ? `<path d="${dArea}" fill="${color}" fill-opacity="0.16"/>` : ''}${dLine ? `<path d="${dLine}" fill="none" stroke="${color}" stroke-width="1.75"/>` : ''}`;
+      return peak;
+    }
+
+    // Fullscreen toggle
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    function updateFsLabel() {
+      btnFullscreen.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+    }
+    btnFullscreen.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+    document.addEventListener('fullscreenchange', updateFsLabel);
+
+    // UI Bindings
+    const btnPause = document.getElementById('btn-pause');
+    function setPaused(val) {
+      state.paused = val;
+      btnPause.textContent = state.paused ? 'Tiếp tục' : 'Tạm dừng';
+    }
+
+    document.getElementById('obj-slider').addEventListener('input', e => applyCount(Number(e.target.value)));
+    document.querySelectorAll('[data-delta]').forEach(b => b.addEventListener('click', () => applyCount(state.objectCount + Number(b.dataset.delta))));
+    document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => applyCount(Number(b.dataset.set))));
+    btnPause.addEventListener('click', () => {
+      state.autoPausedByTab = false;
+      setPaused(!state.paused);
+    });
+    document.getElementById('toggle-dock').addEventListener('click', () => {
+      state.collapsed = !state.collapsed;
+      document.getElementById('dock-inner').classList.toggle('collapsed', state.collapsed);
+      document.getElementById('toggle-dock').textContent = state.collapsed ? '▴ Hiện bảng điều khiển (H)' : '▾ Ẩn bảng điều khiển (H)';
+    });
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'h' || e.key === 'H') document.getElementById('toggle-dock').click();
+      if (e.key === 'f' || e.key === 'F') btnFullscreen.click();
+      if (e.code === 'Space') { e.preventDefault(); btnPause.click(); }
+    });
+
+    // Auto-pause when tab is hidden to protect laptop thermals
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (!state.paused) {
+          state.autoPausedByTab = true;
+          setPaused(true);
+        }
+        if (rampTimer) stopRamp(true, activeRampStats);
+      } else if (state.autoPausedByTab) {
+        state.autoPausedByTab = false;
+        setPaused(false);
+        lastTs = performance.now();
+      }
+    });
+
+    function bindSeg(id, cb) {
+      const el = document.getElementById(id);
+      el.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        el.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        cb(btn.dataset.val);
+      }));
+    }
+    bindSeg('seg-shadow', v => {
+      const sz = Number(v); state.shadowSize = sz;
+      renderer.shadowMap.enabled = sz > 0; keyLight.castShadow = sz > 0;
+      if (sz > 0) { keyLight.shadow.mapSize.set(sz, sz); if (keyLight.shadow.map) { keyLight.shadow.map.dispose(); keyLight.shadow.map = null; } }
+      cohorts.forEach(c => { c.mesh.castShadow = sz > 0; c.mesh.receiveShadow = sz > 0; });
+    });
+    bindSeg('seg-res', v => {
+      state.resScale = Number(v);
+      renderer.setPixelRatio(Math.min(Math.max(0.5, (window.devicePixelRatio || 1) * state.resScale), 2.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    bindSeg('seg-detail', v => applyDetail(v));
+    bindSeg('seg-cam', v => { state.cam = v; state.camLerp = true; });
+    document.getElementById('btn-pbr').addEventListener('click', e => {
+      state.pbr = !state.pbr;
+      e.target.textContent = state.pbr ? 'PBR Bật' : 'PBR Tắt';
+      cohortMats.forEach(m => { m.envMapIntensity = state.pbr ? 1.25 : 0.15; m.clearcoat = state.pbr ? 0.65 : 0; });
+    });
+
+    // Auto-Ramp Stress Benchmark (fixed outer activeRampStats & geometry detail transitions)
+    let rampTimer = null;
+    let activeRampStats = null;
+    function stopRamp(interrupted, stats) {
+      if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
+      document.getElementById('manual-box').style.display = '';
+      document.getElementById('ramp-box').style.display = 'none';
+      const btn = document.getElementById('btn-ramp');
+      btn.textContent = 'Tăng tải tự động'; btn.className = 'btn btn-primary';
+      if (stats && stats.n > 0) {
+        const avg = Math.round(stats.fpsSum / stats.n);
+        const score = Math.round(stats.scoreSum / stats.n);
+        const banner = document.getElementById('ramp-summary');
+        banner.style.display = 'flex';
+        banner.innerHTML = `<span><strong style="color:#67e8f9">${interrupted ? 'Đã dừng test' : 'Hoàn tất test'}</strong> · Điểm: <strong class="mono">${score.toLocaleString('vi-VN')}</strong> · TB <span class="mono">${avg} FPS</span> · 1% Low <span class="mono">${Math.round(stats.minLow1)} FPS</span> · Đỉnh <span class="mono">${stats.peakTemp.toFixed(1)}°C / ${Math.round(stats.peakVram)} MB</span></span><button class="btn" type="button" onclick="this.parentElement.style.display='none'">Đóng</button>`;
+      }
+      activeRampStats = null;
+      applyDetail('medium');
+      applyCount(800);
+    }
+    document.getElementById('btn-ramp').addEventListener('click', () => {
+      if (rampTimer) { stopRamp(true, activeRampStats); return; }
+      if (state.paused) setPaused(false);
+      document.getElementById('ramp-summary').style.display = 'none';
+      document.getElementById('manual-box').style.display = 'none';
+      document.getElementById('ramp-box').style.display = '';
+      const btn = document.getElementById('btn-ramp');
+      btn.textContent = 'Dừng tự động'; btn.className = 'btn btn-danger';
+      let idx = 0, stT = 0, totT = 0;
+      activeRampStats = { n: 0, fpsSum: 0, minLow1: 999, peakTemp: 0, peakVram: 0, scoreSum: 0 };
+      applyDetail(RAMP_STAGES[0].detail);
+      applyCount(RAMP_STAGES[0].objects);
+      rampTimer = setInterval(() => {
+        stT += 0.2; totT += 0.2;
+        const st = RAMP_STAGES[idx];
+        activeRampStats.n++; activeRampStats.fpsSum += latestSnap.fps;
+        activeRampStats.minLow1 = Math.min(activeRampStats.minLow1, latestSnap.low1);
+        activeRampStats.peakTemp = Math.max(activeRampStats.peakTemp, latestSnap.tempC);
+        activeRampStats.peakVram = Math.max(activeRampStats.peakVram, latestSnap.vramMb);
+        activeRampStats.scoreSum += latestSnap.fps * 85 * (0.6 + (st.objects / 22000) * 1.65);
+        if (stT >= st.duration) {
+          idx++; stT = 0;
+          if (idx >= RAMP_STAGES.length) { stopRamp(false, activeRampStats); return; }
+          applyDetail(RAMP_STAGES[idx].detail);
+          applyCount(RAMP_STAGES[idx].objects);
+        }
+        const cur = RAMP_STAGES[idx];
+        document.getElementById('ramp-label').textContent = `${cur.label} (${idx + 1}/${RAMP_STAGES.length})`;
+        document.getElementById('ramp-time').textContent = `${Math.floor(totT)}s`;
+        document.getElementById('ramp-bar').style.width = `${((idx + stT / cur.duration) / RAMP_STAGES.length) * 100}%`;
+      }, 200);
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (rampTimer) stopRamp(true, activeRampStats);
+      applyDetail('medium');
+      applyCount(800);
+      state.cam = 'orbit';
+      state.camLerp = true;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Release WebGL context cleanly when iframe unmounts
+    window.addEventListener('beforeunload', () => {
+      try {
+        renderer.dispose();
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch {}
+    });
+
+    // Main Render Loop
+    let lastTs = performance.now(), simT = 0, uiAcc = 0;
+    function tick() {
+      requestAnimationFrame(tick);
+      if (document.hidden) return;
+      const now = performance.now();
+      const ms = Math.min(Math.max(now - lastTs, 1), 500);
+      lastTs = now;
+      const dt = Math.min(ms / 1000, 0.1);
+
+      frameBuf[fCur] = ms; fCur = (fCur + 1) % 180; if (fFill < 180) fFill++;
+
+      if (!state.paused) {
+        simT += dt;
+        outerGimbal.rotation.y += dt * 0.45;
+        innerGimbal.rotation.x += dt * 0.8;
+        crystal.rotation.y -= dt * 1.0;
+        updateOrbits(simT);
+      }
+      if (state.camLerp) {
+        const p = CAM_PRESETS[state.cam];
+        camera.position.lerp(p.pos, 1 - Math.exp(-5.5 * dt));
+        controls.target.lerp(p.target, 1 - Math.exp(-5.5 * dt));
+        if (camera.position.distanceToSquared(p.pos) < 0.01) state.camLerp = false;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+
+      uiAcc += dt;
+      if (uiAcc >= 0.22) {
+        const stepDt = uiAcc; uiAcc = 0;
+        const win = Math.min(20, fFill);
+        let rSum = 0; for (let i = 0; i < win; i++) rSum += frameBuf[(fCur - 1 - i + 180) % 180];
+        const ftMs = rSum / Math.max(1, win);
+        const fps = Math.min(240, 1000 / Math.max(1, ftMs));
+        const sorted = Array.from(frameBuf.subarray(0, fFill)).sort((a, b) => a - b);
+        const wc = Math.max(1, Math.ceil(sorted.length * 0.02));
+        const low1 = Math.min(fps, 1000 / (sorted.slice(-wc).reduce((a, b) => a + b, 0) / wc));
+
+        const pr = renderer.getPixelRatio();
+        const fbMb = (window.innerWidth * pr * window.innerHeight * pr * 20 * 2) / 1048576;
+        const shMb = state.shadowSize > 0 ? (state.shadowSize * state.shadowSize * 8) / 1048576 : 0;
+        const geoMb = 4 + (state.objectCount / MAX_OBJECTS) * 18 + renderer.info.render.triangles * 0.000018;
+        const vramMb = 52 + fbMb + shMb + geoMb;
+
+        const rawLoad = state.paused ? 8 : Math.min(100, 14 + Math.min(1, Math.max(0, (ftMs - 6) / 36)) * 45 + Math.pow(state.objectCount / 18000, 0.72) * 30 + (state.shadowSize ? 10 : 0));
+        loadPct += (rawLoad - loadPct) * (1 - Math.exp(-stepDt * 2.5));
+        const targetT = 37.5 + (loadPct / 100) * 50.5;
+        tempC += (targetT - tempC) * (1 - Math.exp(-stepDt * (targetT > tempC ? 0.28 : 0.16)));
+
+        latestSnap = { fps: Math.round(fps), low1: Math.round(low1), tempC, vramMb };
+        histTemp.push(tempC); if (histTemp.length > 90) histTemp.shift();
+        histVram.push(vramMb); if (histVram.length > 90) histVram.shift();
+        histFt.push(ftMs); if (histFt.length > 90) histFt.shift();
+
+        const tris = renderer.info.render.triangles;
+        document.getElementById('fps-val').textContent = Math.round(fps);
+        document.getElementById('fps-val').style.color = fps < 26 ? 'var(--rose)' : fps < 48 ? 'var(--amber)' : 'var(--cyan)';
+        document.getElementById('low1-val').textContent = Math.round(low1);
+        document.getElementById('ft-val').textContent = ftMs.toFixed(1);
+        document.getElementById('tri-val').textContent = tris >= 1e6 ? `${(tris/1e6).toFixed(2)}M` : `${(tris/1e3).toFixed(1)}K`;
+
+        const stEl = document.getElementById('status-el');
+        if (state.paused) { stEl.textContent = '❚❚ Tạm dừng'; stEl.style.color = 'var(--muted)'; }
+        else if (fps < 26 || tempC >= 82) { stEl.textContent = '✖ Quá tải'; stEl.style.color = 'var(--rose)'; }
+        else if (fps < 48 || tempC >= 69) { stEl.textContent = '▲ Tải cao'; stEl.style.color = 'var(--amber)'; }
+        else { stEl.textContent = '● Ổn định'; stEl.style.color = 'var(--emerald)'; }
+
+        const pT = renderSpark('svg-temp', histTemp, 30, 95, '#f59e0b', 80, '80°C');
+        const pV = renderSpark('svg-vram', histVram, 0, 240, '#06b6d4');
+        const pF = renderSpark('svg-ft', histFt, 0, 45, '#a78bfa', 16.7, '60 FPS');
+
+        document.getElementById('c-temp').textContent = tempC.toFixed(1);
+        document.getElementById('p-temp').textContent = `Đỉnh ${pT.toFixed(1)}`;
+        document.getElementById('f-temp').textContent = `Tải ước tính ${Math.round(loadPct)}% · Ngưỡng 80°C`;
+
+        document.getElementById('c-vram').textContent = Math.round(vramMb);
+        document.getElementById('p-vram').textContent = `Đỉnh ${Math.round(pV)}`;
+        document.getElementById('f-vram').textContent = `Hình ${geoMb.toFixed(1)} · Khung ${fbMb.toFixed(1)} · Bóng ${shMb.toFixed(1)} MB`;
+
+        document.getElementById('c-ft').textContent = ftMs.toFixed(1);
+        document.getElementById('p-ft').textContent = `Đỉnh ${pF.toFixed(1)}`;
+        document.getElementById('f-ft').textContent = `1% Low ${Math.round(low1)} FPS · ${renderer.info.render.calls} draw`;
+      }
+    }
+    tick();
+  </script>
+</body>
+</html>

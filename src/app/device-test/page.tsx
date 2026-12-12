@@ -5,9 +5,9 @@ import { DeviceTestSuite } from "@/components/device-test/DeviceTestSuite";
 import { SITE } from "@/data/site";
 
 const PAGE_TITLE =
-  "Device Test Online — Test Bàn Phím, Camera, Mic, Loa, LCD & Stress Test CPU/GPU | Conic Computer";
+  "Device Test Online — Test Bàn Phím, Camera, Mic, Loa, LCD, CPU & GPU 3D | Conic Computer";
 const PAGE_DESCRIPTION =
-  "Công cụ kiểm tra phần cứng Laptop, MacBook, PC miễn phí trực tiếp trên trình duyệt: Test Keyboard, Camera, Microphone, Speaker, Màn hình LCD và Stress Test CPU/GPU.";
+  "Công cụ kiểm tra phần cứng Laptop, MacBook, PC miễn phí trực tiếp trên trình duyệt: Test Keyboard, Camera, Microphone, Speaker, Màn hình LCD, Stress Test CPU đa luồng và Test GPU 3D ConicMark.";
 const PAGE_URL = `${SITE.domain}/device-test/`;
 
 export const metadata: Metadata = {
@@ -89,7 +89,7 @@ export default function DeviceTestPage() {
               </h1>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
                 Tự kiểm tra nhanh{" "}
-                <strong>Bàn phím, Camera, Microphone, Loa, Màn hình LCD và Stress Test CPU/GPU</strong>{" "}
+                <strong>Bàn phím, Camera, Microphone, Loa, Màn hình LCD, Test CPU và Test GPU 3D</strong>{" "}
                 ngay trên trình duyệt mà không cần cài phần mềm.
               </p>
             </div>
