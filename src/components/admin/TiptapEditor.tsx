@@ -18,6 +18,7 @@ import {
   Loader2,
   Quote,
   Redo2,
+  Tag,
   Undo2,
   Unlink,
 } from "lucide-react";
@@ -102,6 +103,16 @@ export function TiptapEditor({ value, onChange, onReady }: TiptapEditorProps) {
     editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
   };
 
+  const handleEditImageAlt = () => {
+    const currentAlt = editor.getAttributes("image").alt ?? "";
+    const nextAlt = window.prompt(
+      "Nhập mô tả ảnh tiếng Việt có dấu (Alt SEO, không dùng tên file hay chữ 'zin'):",
+      currentAlt
+    );
+    if (nextAlt === null) return;
+    editor.chain().focus().updateAttributes("image", { alt: nextAlt.trim() }).run();
+  };
+
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -119,7 +130,11 @@ export function TiptapEditor({ value, onChange, onReady }: TiptapEditorProps) {
       if (!res.ok) {
         setUploadError(json.error ?? "Upload ảnh thất bại.");
       } else if (json.url) {
-        const alt = window.prompt("Mô tả ngắn cho ảnh (Alt SEO):", file.name.replace(/\.[^.]+$/, "")) ?? "";
+        const alt =
+          window.prompt(
+            "Nhập mô tả ảnh tiếng Việt có dấu (Alt SEO):",
+            ""
+          ) ?? "";
         editor.chain().focus().setImage({ src: json.url, alt: alt.trim() }).run();
       }
     } catch {
@@ -248,6 +263,17 @@ export function TiptapEditor({ value, onChange, onReady }: TiptapEditorProps) {
           )}
           <span>{uploading ? "Đang tải..." : "Chèn ảnh"}</span>
         </button>
+        {editor.isActive("image") && (
+          <button
+            type="button"
+            onClick={handleEditImageAlt}
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-brand-red bg-red-50 px-2.5 text-xs font-semibold text-brand-red transition-colors hover:bg-red-100"
+            title="Sửa mô tả Alt SEO cho ảnh đang chọn"
+          >
+            <Tag className="h-3.5 w-3.5" />
+            <span>Sửa Alt ảnh</span>
+          </button>
+        )}
         <input
           ref={fileInputRef}
           type="file"

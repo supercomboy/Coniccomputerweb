@@ -297,7 +297,7 @@ export function ServicePageTemplate({ service, pricing }: ServicePageTemplatePro
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
-                  <span>Kiểm tra miễn phí · Ký tên linh kiện 100%</span>
+                  <span>Kiểm tra miễn phí · Ký tên linh kiện khi gửi máy</span>
                 </div>
               </div>
             </div>

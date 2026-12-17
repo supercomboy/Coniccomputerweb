@@ -23,9 +23,9 @@ export function Footer() {
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              Trung tâm sửa chữa Laptop, MacBook và máy tính để bàn (PC) uy tín tại KDC Conic 13B,
-              Bình Chánh &amp; TP.HCM. Kiểm tra miễn phí, ký tên linh kiện minh bạch, bảo hành dài
-              hạn.
+              Trung tâm sửa chữa Laptop, MacBook và máy tính để bàn (PC) tại KDC Conic 13B, Xã Bình
+              Hưng (Phong Phú, Bình Chánh cũ), TP.HCM. Kiểm tra lỗi miễn phí, ký tên linh kiện khi
+              gửi máy và bảo hành theo phiếu rõ ràng.
             </p>
 
             <ul className="mt-5 space-y-1.5 text-sm">

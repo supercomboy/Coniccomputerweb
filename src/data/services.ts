@@ -83,12 +83,14 @@ export const SERVICES: ServiceData[] = [
       },
     ],
     pricing: [
-      { service: "Vệ sinh Laptop & tra keo tản nhiệt Arctic MX-4 / Honeywell", price: "150.000đ – 200.000đ", warranty: "Hỗ trợ 1 tuần" },
-      { service: "Thay pin Laptop các dòng phổ thông & văn phòng", price: "450.000đ – 950.000đ", warranty: "6 – 12 tháng" },
-      { service: "Thay bàn phím Laptop lấy liền", price: "350.000đ – 850.000đ", warranty: "6 – 12 tháng" },
-      { service: "Thay màn hình Laptop (HD / FHD IPS)", price: "950.000đ – 2.200.000đ", warranty: "6 – 12 tháng" },
-      { service: "Sửa gãy bản lề / Gia cố vỏ Laptop", price: "250.000đ – 450.000đ", warranty: "6 – 12 tháng" },
-      { service: "Sửa nguồn / Sửa mainboard Laptop", price: "450.000đ – 1.200.000đ", warranty: "1 – 3 tháng" },
+      { service: "Vệ sinh Laptop & tra keo tản nhiệt Arctic MX-4 / Honeywell", price: "150.000đ – 500.000đ", warranty: "Hỗ trợ 1 tuần" },
+      { service: "Cài đặt Windows 10/11 + Driver + Phần mềm cơ bản", price: "150.000đ – 400.000đ", warranty: "Hỗ trợ 1 tuần" },
+      { service: "Thay pin Laptop (Dell, HP, Asus, Lenovo, Acer...)", price: "450.000đ – 1.950.000đ", warranty: "6 – 12 tháng" },
+      { service: "Thay bàn phím Laptop lấy liền", price: "350.000đ – 2.850.000đ", warranty: "6 – 12 tháng" },
+      { service: "Thay màn hình Laptop (HD / Full HD / IPS/Macbook....)", price: "Từ 950.000đ", warranty: "3 – 12 tháng" },
+      { service: "Sửa bản lề, gia cố vỏ Laptop bị gãy", price: "250.000đ – 750.000đ", warranty: "3 – 12 tháng" },
+      { service: "Sửa nguồn / Sửa mainboard Laptop chuyên sâu", price: "Từ 450.000đ", warranty: "1 – 3 tháng" },
+      { service: "Nâng cấp SSD 256GB / 512GB NVMe & SATA", price: "Từ 550.000đ", warranty: "1 – 36 tháng" },
     ],
     faqs: [
       {
@@ -292,7 +294,7 @@ export const SERVICES: ServiceData[] = [
       },
     ],
     pricing: [
-      { service: "Cài Windows 10/11 + Full Driver + Phần mềm cơ bản", price: "150.000đ", warranty: "Hỗ trợ 1 tuần" },
+      { service: "Cài Windows 10/11 + Full Driver + Phần mềm cơ bản", price: "150.000đ – 400.000đ", warranty: "Hỗ trợ 1 tuần" },
       { service: "Cài đặt macOS + Phần mềm cơ bản cho MacBook", price: "150.000đ – 250.000đ", warranty: "Hỗ trợ 1 tuần" },
       { service: "Cài trọn bộ phần mềm đồ họa / kiến trúc (Adobe, CAD...)", price: "100.000đ – 200.000đ", warranty: "Hỗ trợ 1 tuần" },
       { service: "Diệt virus, gỡ quảng cáo rác & tối ưu tốc độ Windows", price: "100.000đ – 150.000đ", warranty: "Hỗ trợ 1 tuần" },
@@ -351,8 +353,8 @@ export const SERVICES: ServiceData[] = [
     ],
     pricing: [
       { service: "Trích xuất dữ liệu từ máy hỏng nguồn / hỏng màn hình", price: "150.000đ – 250.000đ", warranty: "Lấy liền" },
-      { service: "Cứu dữ liệu xóa nhầm, Format, mất phân vùng (lỗi logic)", price: "300.000đ – 700.000đ", warranty: "Có dữ liệu mới thu phí" },
-      { service: "Cứu dữ liệu ổ cứng Bad Sector / lỗi Firmware", price: "700.000đ – 1.500.000đ", warranty: "Kiểm tra & báo giá trước" },
+      { service: "Cứu dữ liệu xóa nhầm, Format, mất phân vùng (lỗi logic)", price: "Từ 500.000đ", warranty: "Có dữ liệu mới thu phí" },
+      { service: "Cứu dữ liệu ổ cứng Bad Sector / lỗi Firmware", price: "Từ 1.500.000đ", warranty: "Kiểm tra & báo giá trước" },
     ],
     faqs: [
       {
@@ -406,11 +408,11 @@ export const SERVICES: ServiceData[] = [
       },
     ],
     pricing: [
-      { service: "Nâng cấp SSD 256GB (SATA III / M.2 NVMe chính hãng)", price: "450.000đ – 590.000đ", warranty: "36 tháng (1 đổi 1)" },
-      { service: "Nâng cấp SSD 512GB (SATA III / M.2 NVMe chính hãng)", price: "790.000đ – 980.000đ", warranty: "36 tháng (1 đổi 1)" },
-      { service: "Nâng cấp SSD 1TB M.2 NVMe tốc độ cao", price: "1.350.000đ – 1.750.000đ", warranty: "36 tháng (1 đổi 1)" },
-      { service: "Nâng cấp RAM 8GB DDR4 (Laptop / PC)", price: "350.000đ – 490.000đ", warranty: "36 tháng (1 đổi 1)" },
-      { service: "Nâng cấp RAM 16GB DDR4 / DDR5 (Laptop / PC)", price: "690.000đ – 1.150.000đ", warranty: "36 tháng (1 đổi 1)" },
+      { service: "Nâng cấp SSD 256GB (SATA III / M.2 NVMe chính hãng)", price: "Từ 550.000đ", warranty: "1 – 36 tháng" },
+      { service: "Nâng cấp SSD 512GB (SATA III / M.2 NVMe chính hãng)", price: "Từ 1.600.000đ", warranty: "1 – 36 tháng" },
+      { service: "Nâng cấp SSD 1TB M.2 NVMe tốc độ cao", price: "Từ 2.000.000đ", warranty: "1 – 36 tháng" },
+      { service: "Nâng cấp RAM 8GB DDR4 (Laptop / PC)", price: "Từ 800.000đ", warranty: "1 – 36 tháng" },
+      { service: "Nâng cấp RAM 16GB DDR4 / DDR5 (Laptop / PC)", price: "Từ 850.000đ", warranty: "1 – 36 tháng" },
     ],
     faqs: [
       {

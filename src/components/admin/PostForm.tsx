@@ -556,18 +556,43 @@ export function PostForm({ mode, initialData, existingPosts = [] }: PostFormProp
                       className="aspect-[16/10] w-full object-cover"
                     />
                     <div className="space-y-2 p-2.5">
-                      <p className="truncate text-[11px] font-medium text-ink">
-                        {item.caption || "Ảnh bài viết"}
-                      </p>
+                      <div>
+                        <label
+                          htmlFor={`gallery-alt-${item.url}`}
+                          className="sr-only"
+                        >
+                          Mô tả Alt SEO cho ảnh
+                        </label>
+                        <input
+                          id={`gallery-alt-${item.url}`}
+                          type="text"
+                          value={item.caption ?? ""}
+                          onChange={(e) => {
+                            const nextCaption = e.target.value;
+                            setGallery((prev) =>
+                              prev.map((g) =>
+                                g.url === item.url ? { ...g, caption: nextCaption } : g
+                              )
+                            );
+                          }}
+                          placeholder="Nhập Alt SEO tiếng Việt có dấu..."
+                          className="w-full rounded-md border border-border-subtle bg-surface px-2 py-1 text-[11px] text-ink focus:border-brand-red focus:outline-none"
+                        />
+                      </div>
                       <div className="flex flex-wrap gap-1">
                         <button
                           type="button"
                           onClick={() => {
-                            editorActionsRef.current?.insertImage(
-                              item.url,
-                              item.caption || title || "Hình ảnh Conic Computer"
-                            );
-                            setSuccess("Đã chèn ảnh vào vị trí con trỏ trong bài viết.");
+                            const altText =
+                              item.caption?.trim() ||
+                              window.prompt(
+                                "Nhập mô tả ảnh tiếng Việt có dấu (Alt SEO):",
+                                title || ""
+                              )?.trim() ||
+                              title ||
+                              "Hình ảnh sửa chữa tại Conic Computer";
+                            editorActionsRef.current?.insertImage(item.url, altText);
+                            setSuccess("Đã chèn ảnh kèm Alt SEO vào vị trí con trỏ.");
                           }}
                           className="inline-flex items-center gap-1 rounded-md bg-brand-red px-2 py-1 text-[10px] font-semibold text-white hover:bg-brand-red-dark"
                         >

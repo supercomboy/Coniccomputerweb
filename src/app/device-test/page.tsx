@@ -95,7 +95,7 @@ export default function DeviceTestPage() {
             </div>
             <div className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3.5 py-2 text-xs text-ink-muted">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>Chạy 100% cục bộ trên máy bạn — không lưu hình ảnh hay âm thanh</span>
+              <span>Chạy trực tiếp trên trình duyệt của bạn — không lưu hình ảnh hay âm thanh</span>
             </div>
           </div>
         </div>
@@ -112,7 +112,8 @@ export default function DeviceTestPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               Gửi kết quả kiểm tra qua Zalo hoặc mang máy trực tiếp đến Conic Computer tại KDC Conic
-              13B, Bình Chánh để kỹ thuật viên kiểm tra miễn phí 100% và báo giá thay thế lấy liền.
+              13B, Xã Bình Hưng (Bình Chánh cũ) để kỹ thuật viên kiểm tra miễn phí và báo giá thay
+              thế lấy liền.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
               <Link href="/sua-laptop/" className="underline hover:text-white">

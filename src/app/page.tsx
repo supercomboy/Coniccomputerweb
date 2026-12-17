@@ -70,9 +70,9 @@ export default async function HomePage() {
               Sửa Chữa Laptop, MacBook &amp; PC Chuyên Nghiệp Tại Bình Chánh – TP.HCM
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              Kiểm tra đúng bệnh miễn phí 100%, sửa chữa lấy liền trong ngày, khách hàng trực tiếp
-              quan sát và ký tên lên linh kiện. Phục vụ tận tâm tại KDC Conic 13B &amp; khu vực
-              TP.HCM hơn 15 năm kinh nghiệm.
+              Kiểm tra đúng bệnh miễn phí, sửa chữa lấy liền trong ngày, khách hàng trực tiếp quan
+              sát và ký tên lên linh kiện. Phục vụ tại KDC Conic 13B, Xã Bình Hưng (Bình Chánh cũ)
+              và khu vực TP.HCM với hơn 15 năm kinh nghiệm.
             </p>
 
             {/* Direct CTA: Call & Zalo */}
@@ -283,8 +283,8 @@ export default async function HomePage() {
                 Tại sao khách hàng Bình Chánh &amp; TP.HCM tin chọn Conic Computer?
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300">
-                Chúng tôi đặt uy tín kỹ thuật lên hàng đầu: tư vấn phương án tối ưu chi phí nhất,
-                bảo mật dữ liệu khách hàng tuyệt đối và đồng hành sau sửa chữa.
+                Chúng tôi đặt chất lượng kỹ thuật lên hàng đầu: tư vấn phương án tối ưu chi phí,
+                tôn trọng quyền riêng tư dữ liệu khách hàng và bảo hành đúng phiếu sau sửa chữa.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a

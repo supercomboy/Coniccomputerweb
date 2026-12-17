@@ -13,16 +13,16 @@ export const VI_COPY = {
   },
   badges: [
     {
-      title: "Kiểm tra miễn phí 100%",
+      title: "Kiểm tra miễn phí",
       desc: "Chẩn đoán đúng bệnh, không sửa không mất phí",
     },
     {
-      title: "Ký tên linh kiện minh bạch",
-      desc: "Quan sát trực tiếp, tuyệt đối không tráo đồ",
+      title: "Ký tên linh kiện rõ ràng",
+      desc: "Quan sát trực tiếp quá trình kiểm tra và thay thế",
     },
     {
       title: "Bảo hành 1 – 36 tháng",
-      desc: "Đổi mới 1-1 suốt hạn bảo hành, có hỗ trợ nhận tận nơi",
+      desc: "Ghi rõ theo từng hạng mục trên phiếu, xuất hóa đơn VAT",
     },
   ],
   process: [
@@ -58,8 +58,8 @@ export const VI_COPY = {
       desc: "Đội ngũ kỹ thuật chuyên sâu sơ đồ mạch (schematic), xử lý triệt để từ lỗi cơ bản đến pan bệnh khó trên mainboard.",
     },
     {
-      title: "Linh kiện chuẩn chất lượng",
-      desc: "Chỉ sử dụng linh kiện loại tốt, nguồn gốc rõ ràng, tương thích tuyệt đối theo đúng model máy của khách hàng.",
+      title: "Linh kiện rõ nguồn gốc",
+      desc: "Sử dụng linh kiện đúng chuẩn thông số, tương thích theo đúng model máy của khách hàng.",
     },
     {
       title: "Kiểm tra & tư vấn miễn phí",

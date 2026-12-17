@@ -278,9 +278,13 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 {post.author} — Đội ngũ Kỹ thuật Conic Computer
               </p>
               <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                Chuyên sửa chữa Laptop, MacBook, PC, vệ sinh tra keo Arctic MX-4 / Honeywell và cứu
-                dữ liệu lấy liền tại KDC Conic 13B, Bình Chánh, TP.HCM. Kiểm tra máy và báo giá minh
-                bạch trước khi làm.
+                Chuyên sửa Laptop, MacBook, PC, vệ sinh tra keo Arctic MX-4 / Honeywell và cứu dữ
+                liệu tại Block G15, KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh cũ), TP.HCM.
+                Xem chi tiết thời hạn bảo hành từng hạng mục tại{" "}
+                <Link href="/chinh-sach-bao-hanh/" className="font-semibold text-brand-red hover:underline">
+                  Chính sách bảo hành
+                </Link>
+                .
               </p>
             </div>
           </div>

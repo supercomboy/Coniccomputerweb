@@ -104,10 +104,10 @@ export default function VeChungToiPage() {
                 Đội Ngũ Kỹ Thuật Conic Computer — Hơn 15 Năm Tận Tâm Tại Bình Chánh
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-                Xuất phát từ niềm đam mê sửa chữa phần cứng chuyên sâu, đội ngũ kỹ thuật Conic
-                Computer đã gắn bó hơn 15 năm với từng bo mạch chủ Laptop, MacBook và máy tính để
-                bàn. Điều chúng tôi trân trọng nhất không chỉ là khôi phục một thiết bị hỏng, mà là
-                sự yên tâm tuyệt đối khi khách hàng giao máy và dữ liệu công việc quý giá của mình.
+                Xuất phát từ chuyên môn sửa chữa phần cứng, đội ngũ kỹ thuật Conic Computer đã gắn
+                bó hơn 15 năm với từng bo mạch chủ Laptop, MacBook và máy tính để bàn. Điều chúng
+                tôi trân trọng nhất không chỉ là khôi phục một thiết bị hỏng, mà là sự rõ ràng và
+                yên tâm khi khách hàng giao máy cùng dữ liệu công việc của mình.
               </p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
                 Mọi ca sửa chữa tại cửa hàng đều tuân thủ nguyên tắc: <strong>đo đúng bệnh bằng

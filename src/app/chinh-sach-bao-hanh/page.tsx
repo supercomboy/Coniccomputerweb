@@ -53,19 +53,24 @@ const WARRANTY_TIERS = [
     detail: "Áp dụng theo đúng lỗi mạch / nguồn đã sửa chữa ghi trên phiếu bảo hành.",
   },
   {
-    group: "Thay pin, bàn phím, màn hình (Laptop & MacBook)",
+    group: "Thay pin, bàn phím (Laptop & MacBook)",
     duration: "6 – 12 tháng",
     detail: "Đổi mới 1-1 trong suốt thời hạn bảo hành nếu phát sinh lỗi kỹ thuật từ nhà sản xuất.",
   },
   {
-    group: "Sửa bản lề / gia cố vỏ, ép cáp màn hình",
-    duration: "6 – 12 tháng",
-    detail: "Đảm bảo độ chắc chắn của phần bản lề/vỏ và tín hiệu cáp màn hình sau khi xử lý.",
+    group: "Thay màn hình Laptop, sửa bản lề / gia cố vỏ",
+    duration: "3 – 12 tháng",
+    detail: "Áp dụng theo từng dòng màn hình hoặc tình trạng khung vỏ ghi cụ thể trên phiếu.",
   },
   {
-    group: "Nâng cấp RAM / ổ cứng SSD chính hãng",
-    duration: "36 tháng",
-    detail: "Bảo hành chính hãng đổi mới 1-1 trong suốt 36 tháng theo tem và mã serial.",
+    group: "Thay màn hình & ép cáp màn hình MacBook",
+    duration: "6 – 12 tháng",
+    detail: "Bảo đảm hiển thị và tín hiệu cáp màn hình ổn định sau khi thay thế hoặc ép cáp.",
+  },
+  {
+    group: "Nâng cấp RAM / ổ cứng SSD (Laptop & PC)",
+    duration: "1 – 36 tháng",
+    detail: "Từ 1 – 36 tháng tùy linh kiện mới chính hãng (36 tháng đổi 1-1) hoặc linh kiện tháo máy.",
   },
   {
     group: "Cài Windows / macOS, phần mềm & vệ sinh máy",
