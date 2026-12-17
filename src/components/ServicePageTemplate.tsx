@@ -81,6 +81,17 @@ export function ServicePageTemplate({ service, pricing }: ServicePageTemplatePro
                 {service.lead}
               </p>
 
+              {service.slug === "sua-linh-kien-pc" && (
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                  Nếu bạn cần hỗ trợ thêm cho Laptop Windows hoặc Apple MacBook, xem trang tổng hợp
+                  dịch vụ{" "}
+                  <Link href="/" className="font-semibold text-brand-red underline hover:text-brand-red-dark">
+                    sửa máy tính Bình Chánh
+                  </Link>{" "}
+                  của Conic Computer.
+                </p>
+              )}
+
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={SITE.phoneHref}

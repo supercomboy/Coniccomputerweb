@@ -2,9 +2,9 @@ export const SITE = {
   name: "Conic Computer",
   shortName: "Conic",
   domain: "https://coniccomputer.vn",
-  tagline: "Trung Tâm Sửa Chữa Laptop, MacBook & PC Tại Bình Chánh – Bình Hưng, TP.HCM",
+  tagline: "Sửa Máy Tính Bình Chánh: Laptop, PC, MacBook | Conic Computer",
   description:
-    "Conic Computer chuyên sửa chữa Laptop, MacBook, PC lấy liền tại KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh cũ), TP.HCM. Kiểm tra miễn phí, ký tên linh kiện rõ ràng, bảo hành 1–36 tháng theo hạng mục. Hotline/Zalo: 0973.535.854.",
+    "Sửa máy tính tại Bình Hưng, Bình Chánh: laptop, MacBook, PC. Kiểm tra miễn phí, báo giá trước khi sửa, bảo hành theo từng hạng mục. Gọi 0973.535.854.",
   phoneDisplay: "0973.535.854",
   phoneHref: "tel:+84973535854",
   phoneRaw: "+84973535854",

@@ -3,10 +3,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  BookOpen,
   CheckCircle2,
   Clock,
   Cpu,
   Disc,
+  ExternalLink,
   FileCheck2,
   HardDrive,
   Laptop,
@@ -14,16 +16,60 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
+  Star,
+  Truck,
   Wrench,
   Zap,
 } from "lucide-react";
 import { SITE } from "@/data/site";
 import { SERVICES } from "@/data/services";
+import { GOOGLE_MAPS_SUMMARY, VERBATIM_GOOGLE_REVIEWS } from "@/data/reviews";
 import { VI_COPY } from "@/i18n/vi";
 import { getAllPosts } from "@/lib/posts";
 import { getHomePricingCategories } from "@/lib/pricing";
 import { HomePricingTabs } from "@/components/HomePricingTabs";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
+
+const FEATURED_GUIDES = [
+  {
+    title: "Sửa laptop bao nhiêu tiền? Bảng giá tham khảo tại Bình Chánh",
+    href: "/sua-laptop-bao-nhieu-tien-bang-gia-binh-chanh/",
+    desc: "Tổng hợp chi phí vệ sinh, thay pin, bàn phím, màn hình, sửa nguồn và nâng cấp SSD/RAM mới nhất.",
+  },
+  {
+    title: "Laptop chạy chậm: nên vệ sinh, nâng cấp SSD hay mua máy mới?",
+    href: "/laptop-chay-cham-ve-sinh-nang-ssd-hay-mua-may-moi/",
+    desc: "Cách xác định nguyên nhân chậm máy và chọn phương án tiết kiệm nhất cho từng dòng máy.",
+  },
+  {
+    title: "Dịch vụ sửa máy tính tại nhà Bình Chánh, Quận 7 & Quận 8",
+    href: "/sua-may-tinh-tai-nha-binh-chanh-quan-8/",
+    desc: "Thông tin khu vực nhận sửa tận nơi, phí đi lại 50.000đ và các hạng mục hỗ trợ tại nhà.",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: "Kiểm tra lỗi máy tính tại Conic Computer có mất phí không?",
+    a: "Không. Kỹ thuật viên kiểm tra tình trạng máy, báo rõ nguyên nhân và chi phí trọn gói trước khi sửa. Nếu bạn chưa muốn sửa ngay, bạn nhận lại máy mà không mất phí kiểm tra.",
+  },
+  {
+    q: "Thời gian sửa máy tính, laptop, MacBook mất bao lâu?",
+    a: "Các hạng mục như vệ sinh tra keo Arctic MX-4 / Honeywell, cài Windows/macOS, thay pin, bàn phím, màn hình hoặc nâng cấp SSD/RAM thường hoàn tất trong 20–45 phút để bạn chờ lấy liền. Với lỗi nguồn hoặc mainboard cần đo mạch, thời gian xử lý từ 1–3 ngày.",
+  },
+  {
+    q: "Chế độ bảo hành sau khi sửa chữa và thay linh kiện ra sao?",
+    a: "Thời hạn bảo hành được ghi rõ trên phiếu theo từng hạng mục: sửa mainboard/nguồn 1–3 tháng; thay màn hình laptop và sửa bản lề 3–12 tháng; thay pin, bàn phím và màn hình/ép cáp MacBook 6–12 tháng; nâng cấp RAM/SSD 1–36 tháng tùy loại; cài Win và vệ sinh hỗ trợ 1 tuần.",
+  },
+  {
+    q: "Mang máy đi sửa có bị mất dữ liệu cá nhân không?",
+    a: "Các hạng mục thay linh kiện phần cứng (pin, phím, màn hình, bản lề, quạt, nguồn) không can thiệp vào dữ liệu ổ cứng. Với trường hợp cài lại hệ điều hành, kỹ thuật viên luôn kiểm tra và sao lưu dữ liệu trên Desktop, Documents trước khi thao tác.",
+  },
+  {
+    q: "Tiệm có nhận sửa máy tính tại nhà không và phí đi lại bao nhiêu?",
+    a: "Có. Ngoài tiếp nhận trực tiếp tại Block G15, KDC Conic 13B (Xã Bình Hưng, Bình Chánh cũ), tiệm có hỗ trợ sửa máy tính tại nhà khu vực Bình Chánh, Quận 7 và Quận 8 với phí đi lại 50.000đ.",
+  },
+];
 
 const PRIMARY_SLUGS = ["sua-laptop", "sua-macbook", "sua-linh-kien-pc"];
 const SUPPORT_SLUGS = ["cai-win-phan-mem", "cuu-du-lieu", "nang-cap-may-tinh"];
@@ -49,7 +95,7 @@ function ServiceIcon({ icon }: { icon: string }) {
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
+  title: "Sửa Máy Tính Bình Chánh: Laptop, PC, MacBook | Conic Computer",
   description: SITE.description,
   alternates: { canonical: "/" },
 };
@@ -67,12 +113,13 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-7">
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]">
-              Sửa Chữa Laptop, MacBook &amp; PC Chuyên Nghiệp Tại Bình Chánh – TP.HCM
+              Sửa Máy Tính Tại Bình Chánh: Laptop, MacBook, PC
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              Kiểm tra đúng bệnh miễn phí, sửa chữa lấy liền trong ngày, khách hàng trực tiếp quan
-              sát và ký tên lên linh kiện. Phục vụ tại KDC Conic 13B, Xã Bình Hưng (Bình Chánh cũ)
-              và khu vực TP.HCM với hơn 15 năm kinh nghiệm.
+              Conic Computer đặt tại Block G15, KDC Conic 13B, Xã Bình Hưng (Phong Phú, Bình Chánh
+              cũ), nhận sửa chữa Laptop Windows, Apple MacBook và máy tính để bàn PC lấy liền trong
+              ngày. Khách hàng được kiểm tra miễn phí, biết rõ chi phí trước khi sửa và ký tên trực
+              tiếp lên linh kiện khi gửi máy.
             </p>
 
             {/* Direct CTA: Call & Zalo */}
@@ -151,11 +198,11 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
-            Dịch vụ sửa chữa &amp; nâng cấp máy tính
+            Sửa máy tính gồm những gì
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-muted">
-            Tiếp nhận từ lỗi phần mềm cơ bản đến sửa bo mạch chủ chuyên sâu cho cả Laptop Windows,
-            Apple MacBook và máy tính để bàn PC.
+            Tiếp nhận từ cài đặt phần mềm, vệ sinh tản nhiệt đến sửa bo mạch chủ chuyên sâu cho cả
+            Laptop Windows, Apple MacBook và máy tính để bàn PC.
           </p>
         </div>
 
@@ -324,8 +371,165 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Latest Tech News (Links correctly to /tai-nguyen/) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      {/* 5.5. Service Area + Real Google Maps Rating + Homepage FAQ (No FAQ/AggregateRating Schema) */}
+      <section className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        {/* Service Area */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Tiệm nhận sửa cho khu vực nào
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">
+              Khách hàng có thể mang máy đến trực tiếp cửa hàng để kiểm tra lấy liền, hoặc đặt lịch
+              kỹ thuật viên hỗ trợ tận nơi trong các khu vực phục vụ thực tế của tiệm.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div className="rounded-2xl border border-border-subtle bg-surface-muted/70 p-6">
+              <div className="flex items-center gap-2.5">
+                <MapPin className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
+                <h3 className="text-base font-bold text-ink">Nhận máy trực tiếp tại tiệm</h3>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                {SITE.address}. Mở cửa <strong>{SITE.workingHours}</strong>, thuận tiện cho cư dân
+                KDC Conic 13B, Nguyễn Văn Linh, Xã Bình Hưng và khu vực Bình Chánh.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border-subtle bg-surface-muted/70 p-6">
+              <div className="flex items-center gap-2.5">
+                <Truck className="h-5 w-5 shrink-0 text-brand-red" aria-hidden="true" />
+                <h3 className="text-base font-bold text-ink">Sửa máy tính tại nhà</h3>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                Nhận sửa tận nơi tại <strong>Bình Chánh, Quận 7 và Quận 8</strong> với phí đi lại{" "}
+                <strong className="tabular-nums text-ink">50.000đ</strong>.{" "}
+                <Link
+                  href="/sua-may-tinh-tai-nha-binh-chanh-quan-8/"
+                  className="font-semibold text-brand-red underline hover:text-brand-red-dark"
+                >
+                  Xem chi tiết dịch vụ tại nhà
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Real Google Maps Reviews Block */}
+        <div className="rounded-2xl border border-border-subtle bg-surface-muted/60 p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-2xl font-bold tracking-[-0.02em] text-ink">
+                Đánh giá từ khách hàng trên Google Maps
+              </h2>
+              <div className="mt-2 flex flex-wrap items-center gap-2.5 text-sm text-ink-muted">
+                <span className="inline-flex items-center gap-1 font-bold text-ink tabular-nums">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+                  {GOOGLE_MAPS_SUMMARY.rating} / 5.0
+                </span>
+                <span aria-hidden="true">•</span>
+                <span className="tabular-nums">
+                  <strong>{GOOGLE_MAPS_SUMMARY.reviewCount} đánh giá</strong> thực tế tại hồ sơ
+                  Google Maps Conic Computer
+                </span>
+              </div>
+            </div>
+            <a
+              href={SITE.mapDirectHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand-red hover:text-brand-red"
+            >
+              Xem toàn bộ đánh giá trên Google Maps
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          {VERBATIM_GOOGLE_REVIEWS.length > 0 && (
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {VERBATIM_GOOGLE_REVIEWS.map((rev) => (
+                <blockquote
+                  key={`${rev.author}-${rev.dateLabel}`}
+                  className="flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-5"
+                >
+                  <p className="text-sm leading-relaxed text-ink-muted">&ldquo;{rev.text}&rdquo;</p>
+                  <footer className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3 text-xs">
+                    <span className="font-semibold text-ink">{rev.author}</span>
+                    <span className="text-ink-muted tabular-nums">
+                      {rev.rating}.0 ★ · {rev.dateLabel}
+                    </span>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Homepage FAQs (Reader-focused, no FAQPage schema) */}
+        <div>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+              Câu hỏi thường gặp khi sửa máy tính
+            </h2>
+            <p className="mt-2 text-base text-ink-muted">
+              Giải đáp nhanh về chi phí, thời gian xử lý, chính sách bảo hành và bảo vệ dữ liệu.
+            </p>
+          </div>
+          <div className="mt-6 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-surface">
+            {HOME_FAQS.map((item) => (
+              <details key={item.q} className="group p-5" open>
+                <summary className="cursor-pointer list-none text-base font-bold text-ink">
+                  {item.q}
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-4">
+            <Link
+              href="/chinh-sach-bao-hanh/"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-red transition-colors hover:text-brand-red-dark"
+            >
+              Xem đầy đủ Chính sách bảo hành &amp; đổi trả
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Featured Guides + Latest Tech News (Links correctly to /tai-nguyen/) */}
+      <section className="mx-auto max-w-7xl border-t border-border-subtle px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        {/* 3 Featured Guides */}
+        <div className="mb-12">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+            Bài hướng dẫn &amp; bảng giá nổi bật
+          </h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {FEATURED_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-muted/70 p-5 transition-colors hover:border-brand-red hover:bg-surface"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-red">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    Hướng dẫn nên đọc
+                  </span>
+                  <h3 className="mt-2 text-base font-bold leading-snug text-ink transition-colors group-hover:text-brand-red">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{guide.desc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-ink group-hover:text-brand-red">
+                  Đọc chi tiết
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">

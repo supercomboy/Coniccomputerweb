@@ -104,10 +104,15 @@ export default function VeChungToiPage() {
                 Đội Ngũ Kỹ Thuật Conic Computer — Hơn 15 Năm Tận Tâm Tại Bình Chánh
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-                Xuất phát từ chuyên môn sửa chữa phần cứng, đội ngũ kỹ thuật Conic Computer đã gắn
-                bó hơn 15 năm với từng bo mạch chủ Laptop, MacBook và máy tính để bàn. Điều chúng
-                tôi trân trọng nhất không chỉ là khôi phục một thiết bị hỏng, mà là sự rõ ràng và
-                yên tâm khi khách hàng giao máy cùng dữ liệu công việc của mình.
+                Xuất phát từ chuyên môn phần cứng, đội ngũ kỹ thuật Conic Computer đã gắn bó hơn 15
+                năm với dịch vụ{" "}
+                <Link href="/" className="font-semibold text-brand-red underline hover:text-brand-red-dark">
+                  sửa máy tính Bình Chánh
+                </Link>{" "}
+                cho các dòng Laptop, MacBook và PC tại KDC Conic 13B, Nguyễn Văn Linh, Xã Bình Hưng
+                (Phong Phú, Bình Chánh cũ) cùng khu vực Quận 7, Quận 8. Điều chúng tôi trân trọng
+                nhất không chỉ là khôi phục một thiết bị hỏng, mà là sự rõ ràng khi khách hàng giao
+                máy cùng dữ liệu công việc của mình.
               </p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
                 Mọi ca sửa chữa tại cửa hàng đều tuân thủ nguyên tắc: <strong>đo đúng bệnh bằng

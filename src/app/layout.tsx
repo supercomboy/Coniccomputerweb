@@ -22,7 +22,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
+    default: "Sửa Máy Tính Bình Chánh: Laptop, PC, MacBook | Conic Computer",
     template: "%s",
   },
   description: SITE.description,
@@ -31,20 +31,20 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     url: `${SITE.domain}/`,
     siteName: SITE.name,
-    title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
+    title: "Sửa Máy Tính Bình Chánh: Laptop, PC, MacBook | Conic Computer",
     description: SITE.description,
     images: [
       {
         url: "/images/services/sua-laptop-ve-sinh-mx4.webp",
         width: 1024,
         height: 768,
-        alt: "Conic Computer - Trung tâm sửa chữa Laptop, MacBook và PC tại Bình Chánh, TP.HCM",
+        alt: "Conic Computer - Trung tâm sửa chữa máy tính, Laptop, MacBook và PC tại Bình Chánh, TP.HCM",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sửa Laptop, Máy Tính Bình Chánh – Bình Hưng | Conic Computer",
+    title: "Sửa Máy Tính Bình Chánh: Laptop, PC, MacBook | Conic Computer",
     description: SITE.description,
   },
   icons: {

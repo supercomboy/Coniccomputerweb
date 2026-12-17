@@ -32,14 +32,7 @@ export function LocalBusinessJsonLd() {
           addressRegion: "TP.HCM",
           addressCountry: "VN",
         },
-        areaServed: [
-          "KDC Conic 13B",
-          "Xã Bình Hưng",
-          "Phong Phú",
-          "Bình Chánh",
-          "Nam Sài Gòn",
-          "TP.HCM",
-        ],
+        areaServed: ["Bình Chánh", "Quận 7", "Quận 8"],
         geo: {
           "@type": "GeoCoordinates",
           latitude: SITE.geo.latitude,
