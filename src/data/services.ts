@@ -96,7 +96,7 @@ export const SERVICES: ServiceData[] = [
       {
         question: "Kiểm tra lỗi laptop tại Conic Computer có mất phí không?",
         answer:
-          "Hoàn toàn miễn phí 100%. Kỹ thuật viên sẽ kiểm tra, thông báo rõ nguyên nhân và báo giá trọn gói. Nếu bạn chưa muốn sửa ngay, bạn nhận lại máy mà không mất bất kỳ chi phí nào.",
+          "Miễn phí kiểm tra. Kỹ thuật viên sẽ kiểm tra, thông báo rõ nguyên nhân và báo giá trọn gói. Nếu bạn chưa muốn sửa ngay, bạn nhận lại máy mà không mất chi phí kiểm tra.",
       },
       {
         question: "Thay pin, bàn phím, màn hình laptop có lấy liền được không?",
@@ -104,9 +104,9 @@ export const SERVICES: ServiceData[] = [
           "Có. Các hạng mục thay thế linh kiện như pin, bàn phím, màn hình, SSD, RAM và vệ sinh máy đều có thể chờ lấy liền sau 20 – 45 phút và quan sát trực tiếp quá trình thực hiện.",
       },
       {
-        question: "Nếu máy lỗi mainboard cần giữ lại thì có đảm bảo không bị tráo linh kiện không?",
+        question: "Nếu máy lỗi mainboard cần giữ lại thì có đảm bảo minh bạch linh kiện không?",
         answer:
-          "Tại Conic Computer, khách hàng luôn được ký tên trực tiếp lên từng linh kiện quan trọng (màn hình, pin, RAM, SSD, mainboard) trước khi gửi máy. Chúng tôi cam kết minh bạch tuyệt đối.",
+          "Tại Conic Computer, khách hàng luôn được ký tên trực tiếp lên từng linh kiện quan trọng (màn hình, pin, RAM, SSD, mainboard) trước khi gửi máy để đối chiếu rõ ràng khi nhận lại.",
       },
     ],
   },
@@ -280,7 +280,7 @@ export const SERVICES: ServiceData[] = [
       {
         title: "2. Cài đầy đủ Driver chính hãng theo từng model máy",
         description:
-          "Đảm bảo 100% tính năng phần cứng hoạt động trơn tru: card đồ họa rời, Wi-Fi, Bluetooth, âm thanh, đèn bàn phím, phím chức năng Fn và cảm biến vân tay.",
+          "Cài đúng bộ driver theo từng dòng máy để các thiết bị phần cứng hoạt động ổn định: card đồ họa rời, Wi-Fi, Bluetooth, âm thanh, đèn bàn phím, phím chức năng Fn và cảm biến vân tay.",
       },
       {
         title: "3. Cài đặt trọn bộ ứng dụng văn phòng & đồ họa",
@@ -288,9 +288,9 @@ export const SERVICES: ServiceData[] = [
           "Hỗ trợ cài đặt Microsoft Office, Unikey, bộ font chữ tiếng Việt đầy đủ, phần mềm đọc PDF, giải nén, họp trực tuyến và các bộ công cụ thiết kế Adobe (Photoshop, Illustrator, Premiere), AutoCAD, SketchUp, 3Ds Max...",
       },
       {
-        title: "4. An toàn dữ liệu tuyệt đối",
+        title: "4. Kiểm tra và sao lưu dữ liệu trước khi cài",
         description:
-          "Kỹ thuật viên luôn kiểm tra và sao lưu dữ liệu quan trọng ở Desktop, Documents, Downloads trước khi tiến hành cài mới ổ đĩa hệ thống.",
+          "Kỹ thuật viên luôn kiểm tra và chép lưu dữ liệu quan trọng ở Desktop, Documents, Downloads sang phân vùng khác trước khi tiến hành cài mới phân vùng hệ điều hành.",
       },
     ],
     pricing: [
@@ -303,7 +303,7 @@ export const SERVICES: ServiceData[] = [
       {
         question: "Cài lại Windows có làm mất dữ liệu trong máy không?",
         answer:
-          "Không. Dữ liệu nằm ở ổ D, E được giữ nguyên vẹn 100%. Riêng các tệp nằm ở màn hình Desktop hoặc thư mục Documents trên ổ C sẽ được kỹ thuật viên kiểm tra và chép lưu sang phân vùng an toàn trước khi cài.",
+          "Dữ liệu nằm ở phân vùng ổ D, E không bị định dạng khi cài mới ổ C. Riêng các tệp nằm ở màn hình Desktop hoặc thư mục Documents trên ổ C sẽ được kỹ thuật viên kiểm tra và chép lưu sang phân vùng khác trước khi cài; với dữ liệu quan trọng, bạn vẫn nên lưu thêm một bản dự phòng.",
       },
       {
         question: "Thời gian cài Windows và phần mềm mất bao lâu?",
@@ -318,9 +318,9 @@ export const SERVICES: ServiceData[] = [
     shortTitle: "Cứu Dữ Liệu Ổ Cứng Bảo Mật",
     seoTitle: "Cứu Dữ Liệu Ổ Cứng, SSD Tại Bình Chánh | Conic Computer",
     seoDescription:
-      "Cứu dữ liệu ổ cứng HDD, SSD, USB, thẻ nhớ bị xóa nhầm, format, bad sector, không nhận ổ tại Bình Chánh – Bình Hưng, TP.HCM. Kiểm tra miễn phí, bảo mật 100%. Hotline: 0973.535.854.",
-    h1: "Dịch Vụ Cứu Dữ Liệu Ổ Cứng HDD, SSD Tại Bình Chánh – Bảo Mật 100%",
-    lead: "Hỗ trợ phục hồi dữ liệu quan trọng (tài liệu công ty, sổ sách kế toán, ảnh kỷ niệm, dự án thiết kế) trên ổ cứng HDD, SSD, ổ cứng di động và USB với quy trình nghiêm ngặt, bảo mật tuyệt đối.",
+      "Cứu dữ liệu ổ cứng HDD, SSD, USB, thẻ nhớ bị xóa nhầm, format, bad sector, không nhận ổ tại Bình Chánh – Bình Hưng, TP.HCM. Kiểm tra miễn phí, xử lý offline riêng tư. Hotline: 0973.535.854.",
+    h1: "Dịch Vụ Cứu Dữ Liệu Ổ Cứng HDD, SSD Tại Bình Chánh",
+    lead: "Hỗ trợ phục hồi dữ liệu quan trọng (tài liệu công ty, sổ sách kế toán, ảnh kỷ niệm, dự án thiết kế) trên ổ cứng HDD, SSD, ổ cứng di động và USB theo quy trình xử lý offline, tôn trọng quyền riêng tư.",
     heroImage: "https://fnfzekirbysvkzfdrtbr.supabase.co/storage/v1/object/public/blog-images/posts/1796355839610-i6xd0d.jpg",
     heroImageAlt: "Kiểm tra ổ cứng và phục hồi dữ liệu bảo mật trên hệ thống kỹ thuật tại Conic Computer",
     icon: "hard-drive",
@@ -346,9 +346,9 @@ export const SERVICES: ServiceData[] = [
           "Tạo bản sao ảnh đĩa (sector-by-sector imaging) an toàn mà không ghi đè lên ổ gốc, giúp bảo toàn tối đa dữ liệu trên ổ cứng đang xuống cấp.",
       },
       {
-        title: "3. Cam kết bảo mật dữ liệu tuyệt đối 100%",
+        title: "3. Quy trình xử lý offline, bảo vệ riêng tư dữ liệu",
         description:
-          "Toàn bộ dữ liệu khách hàng được xử lý offline, không tải lên đám mây, khách hàng kiểm tra đúng tệp cần cứu mới thanh toán và xóa sạch bản tạm sau khi bàn giao.",
+          "Toàn bộ dữ liệu khách hàng được xử lý offline tại bàn kỹ thuật, không tải lên đám mây. Khách hàng kiểm tra đúng tệp cần cứu mới thu phí và bản tạm được xóa sau khi bàn giao.",
       },
     ],
     pricing: [
@@ -375,9 +375,9 @@ export const SERVICES: ServiceData[] = [
     shortTitle: "Nâng Cấp RAM & SSD Lấy Liền",
     seoTitle: "Nâng Cấp RAM & SSD Laptop, PC Tại Bình Chánh | Conic Computer",
     seoDescription:
-      "Nâng cấp ổ cứng SSD NVMe/SATA và RAM DDR4/DDR5 cho Laptop, PC lấy liền tại Bình Chánh – Bình Hưng, TP.HCM. Tăng tốc máy gấp 5 lần, bảo hành 36 tháng 1 đổi 1. Hotline: 0973.535.854.",
+      "Nâng cấp ổ cứng SSD NVMe/SATA và RAM DDR4/DDR5 cho Laptop, PC lấy liền tại Bình Chánh – Bình Hưng, TP.HCM. Cải thiện rõ tốc độ khởi động và mở ứng dụng, bảo hành 1–36 tháng. Hotline: 0973.535.854.",
     h1: "Dịch Vụ Nâng Cấp RAM & SSD Laptop, PC Lấy Liền Tại Bình Chánh",
-    lead: "Biến chiếc laptop hoặc máy tính bàn chạy chậm rì trở nên mượt mà chỉ sau 20 phút nâng cấp ổ cứng SSD tốc độ cao và RAM chuẩn bus chính hãng, bảo hành 1 đổi 1 lên đến 36 tháng.",
+    lead: "Cải thiện rõ rệt tốc độ khởi động và đa nhiệm cho laptop hoặc máy tính bàn sau khoảng 20 phút nâng cấp ổ cứng SSD và RAM đúng chuẩn bus, bảo hành 1–36 tháng theo từng loại linh kiện.",
     heroImage: "https://fnfzekirbysvkzfdrtbr.supabase.co/storage/v1/object/public/blog-images/posts/1796629199747-mtck41.jpg",
     heroImageAlt: "Nâng cấp phần cứng RAM, ổ cứng SSD và tối ưu máy tính lấy liền tại Conic Computer Bình Chánh",
     icon: "zap",

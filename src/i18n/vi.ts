@@ -7,7 +7,7 @@ export const VI_COPY = {
   cta: {
     callNow: "Gọi ngay 0973.535.854",
     chatZalo: "Nhắn Zalo tư vấn",
-    freeCheck: "Kiểm tra & báo giá miễn phí 100%",
+    freeCheck: "Kiểm tra & báo giá miễn phí",
     viewAllNews: "Xem tất cả bài viết",
     viewDetail: "Xem chi tiết dịch vụ",
   },

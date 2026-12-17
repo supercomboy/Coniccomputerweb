@@ -6,7 +6,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "Chính Sách Bảo Mật Dữ Liệu & Bảo Hành | Conic Computer",
   description:
-    "Chính sách bảo mật dữ liệu cá nhân khách hàng 100%, quy định ký tên linh kiện và chế độ bảo hành minh bạch tại Conic Computer Bình Chánh, TP.HCM.",
+    "Chính sách bảo mật dữ liệu cá nhân khách hàng, quy định ký tên linh kiện và chế độ bảo hành rõ ràng tại Conic Computer Bình Chánh, TP.HCM.",
   alternates: { canonical: "/chinh-sach-bao-mat/" },
 };
 
@@ -40,7 +40,7 @@ export default function ChinhSachBaoMatPage() {
         <section>
           <h2 className="text-xl font-bold text-ink">1. Bảo mật dữ liệu trên thiết bị sửa chữa</h2>
           <p className="mt-3 text-ink-muted">
-            Chúng tôi cam kết tuyệt đối không truy cập, không sao chép, không chia sẻ hay làm lộ bất
+            Chúng tôi không truy cập, không sao chép, không chia sẻ hay làm lộ bất
             kỳ tệp tin, hình ảnh, mật khẩu hoặc tài liệu cá nhân/doanh nghiệp nào lưu trữ trên
             Laptop, MacBook, PC hoặc ổ cứng của khách hàng. Với dịch vụ cứu dữ liệu, toàn bộ bản sao
             tạm phục vụ quá trình khôi phục sẽ được xóa vĩnh viễn ngay sau khi khách hàng xác nhận

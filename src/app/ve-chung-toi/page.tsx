@@ -167,8 +167,8 @@ export default function VeChungToiPage() {
               Nguyên tắc làm nghề tại Conic Computer
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">
-              Chúng tôi xây dựng uy tín lâu dài bằng sự trung thực kỹ thuật và chính sách bảo hành
-              đổi mới 1-1 minh bạch.
+              Chúng tôi giữ nguyên tắc trung thực kỹ thuật, báo giá trước khi làm và chính sách bảo
+              hành đổi mới 1-1 theo phiếu.
             </p>
           </div>
           <Link
