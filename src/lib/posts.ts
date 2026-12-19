@@ -153,6 +153,65 @@ export async function getRelatedPosts(
   return [...sameCategory, ...fallback].slice(0, limit);
 }
 
+function normalizeMatchText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d");
+}
+
+/**
+ * Lọc nghiêm ngặt các bài viết thực tế liên quan trực tiếp đến từng trang dịch vụ.
+ * Không fallback sang bài không liên quan để tránh nhồi internal link.
+ */
+export async function getRelatedPostsForService(
+  serviceSlug: string,
+  limit = 3
+): Promise<PostMeta[]> {
+  const all = await getAllPosts();
+
+  const matches = all.filter((post) => {
+    const text = normalizeMatchText(`${post.slug.replace(/-/g, " ")} ${post.title}`);
+    const isMacbook = /\bmacbook\b|\bmacos\b/.test(text);
+    const isPcOnly =
+      /\b(sua pc|ve sinh pc|vga|rtx|card man hinh|nguon psu|may tinh de ban|mainboard b\d+)\b/.test(
+        text
+      ) && !/\blaptop\b/.test(text);
+    const isCaiWin = /\b(cai win|cai dat windows|cai windows|phan mem)\b/.test(text);
+    const isUpgrade = /\b(nang cap|nang ssd|ssd nvme|nang cap ram)\b/.test(text);
+    const isDataRecovery =
+      /\b(cuu du lieu|phuc hoi du lieu|bad sector|mat du lieu|o cung raw)\b/.test(text);
+
+    switch (serviceSlug) {
+      case "sua-laptop":
+        return (
+          /\b(laptop|ban le|ban phim|thay pin|thay man hinh|thay fan|dell|asus|lenovo|acer|msi|hp)\b/.test(
+            text
+          ) &&
+          !isMacbook &&
+          !isPcOnly &&
+          !isCaiWin &&
+          !isUpgrade
+        );
+      case "sua-macbook":
+        return isMacbook;
+      case "sua-linh-kien-pc":
+        return isPcOnly;
+      case "cai-win-phan-mem":
+        return isCaiWin;
+      case "nang-cap-may-tinh":
+        return isUpgrade;
+      case "cuu-du-lieu":
+        return isDataRecovery;
+      default:
+        return false;
+    }
+  });
+
+  return matches.slice(0, limit);
+}
+
 export async function getPostBySlug(slug: string): Promise<PostItem | null> {
   const supabase = createSupabasePublicClient();
   if (supabase) {
